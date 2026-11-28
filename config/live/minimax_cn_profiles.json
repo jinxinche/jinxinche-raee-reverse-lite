@@ -1,0 +1,44 @@
+{
+  "note": "Live profiles for the MiniMax China endpoint. calibrated is false: the tier mapping is by list price, not a verified capability ranking. There is no T2 profile: MiniMax lists only two current text models (MiniMax-M3.1-Flash and MiniMax-M3); M2.x names are routed to M3.1-Flash for plan keys, so they are not a distinct tier.",
+  "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+  "profiles": [
+    {
+      "id": "t1-minimax-m3.1-flash",
+      "tier": "T1",
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "version": null,
+      "deployment": "remote",
+      "data_egress": "vendor",
+      "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+      "context_limit": 1000000,
+      "output_limit": null,
+      "tools": true,
+      "structured_output": true,
+      "available": true,
+      "calibrated": false,
+      "verified_capabilities": [],
+      "intended_capabilities": ["locate", "structure", "local_explain"],
+      "price_id": "MiniMax-M3.1-Flash"
+    },
+    {
+      "id": "t3-minimax-m3",
+      "tier": "T3",
+      "provider": "minimax",
+      "model": "MiniMax-M3",
+      "version": null,
+      "deployment": "remote",
+      "data_egress": "vendor",
+      "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+      "context_limit": 1000000,
+      "output_limit": null,
+      "tools": true,
+      "structured_output": true,
+      "available": true,
+      "calibrated": false,
+      "verified_capabilities": [],
+      "intended_capabilities": ["conflict", "call_graph", "counterexample", "explain", "test_gen"],
+      "price_id": "MiniMax-M3"
+    }
+  ]
+}
