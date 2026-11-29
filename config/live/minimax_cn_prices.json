@@ -1,0 +1,13 @@
+{
+  "currency": "CNY",
+  "observed_at": "2026-11-28",
+  "retrieved_at_utc": "2026-11-28T10:53:38Z",
+  "source_url": "https://platform.minimaxi.com/docs/guides/pricing-paygo",
+  "source_page_sha256": "c64641b0fade4367567708aab2eaa74915b90986a0cd67efbbb14249b934f64a",
+  "source_note": "Official MiniMax China open platform pricing page, language-model table, unit is CNY per million tokens. MiniMax-M3 uses the Standard tier for inputs up to 512k tokens; the page shows 4.20/16.80/0.84 struck through next to a 'permanent 50% off' price of 2.10/8.40/0.42, and the discounted price is used. No prompt in this run exceeds 512k tokens. Cache-read tokens are billed at the cache-read price and are recorded as other billed tokens.",
+  "prices": {
+    "MiniMax-M3.1-Flash": {"input_per_million": "1.00", "output_per_million": "4.00", "cache_read_per_million": "0.10"},
+    "MiniMax-M3": {"input_per_million": "2.10", "output_per_million": "8.40", "cache_read_per_million": "0.42"}
+  },
+  "key_type_note": "The key has the sk-cp prefix. MiniMax documents M Plan subscription keys as quota-based and not interchangeable with a pay-as-you-go key. If this is such a key, the real deduction is plan quota, not CNY. Costs in the records are list-price equivalents computed from response token counts."
+}
