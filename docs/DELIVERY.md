@@ -128,3 +128,9 @@ Hosted CI for `af0f4df42ec8adac70ef72f35f99b55353aec15a` succeeded on both runs.
 - Pull request: https://github.com/jinxinche/jinxinche-raee-reverse-lite/actions/runs/43696324483 success.
 
 `docs/ci/af0f4df.md`. This paragraph is newer than `af0f4df`.
+
+## Update 2026-11-28: live routing run
+
+**Executed.** `docs/a18/live/routing_live_minimax_cn_2026-11-28.json`: five policies, 20 zlib tasks each, real MiniMax China endpoint responses, real token counts, CNY list prices from `https://platform.minimaxi.com/docs/guides/pricing-paygo` retrieved 2026-11-28. `savings_percent` null. Details and limits: `docs/a18/live/ROUTING_LIVE_2026-11-28.md`. This supersedes the earlier "Not done: a live five-policy comparison" and "No comparison was executed" sentences only for that run; the 2026-11-15 and 2026-11-17 records are unchanged.
+
+**Unverified.** Billing of timed-out requests, the key's real billing basis, results with a larger output cap, repeated runs, other targets. There is no T2 model, so the by-task-type policy could not serve `explain` tasks.

@@ -53,6 +53,7 @@ python3 -m raee_reverse --root /tmp/rrl-readme report --out /tmp/rrl-readme/repo
 - Minigzip attempt 4 clocks in-process inflate and deflate instead of sandboxed wall time: `docs/phase4/ATTEMPT4_RESULT.md`. Decompress median ratio 1.1347656764517347. The earlier wall-time misses stay misses. `stable_improvement` is false.
 - REA 6.9.0 static comparison: `docs/a18/REA_COMPARISON.md`. The 2026-11-15 runtime attempt did not become a comparison. A 2026-11-17 run scored four pairs and is not a ranking: `docs/a18/REA_RUNTIME_2026-11-17.md`.
 - The five routing policies were not executed. `docs/a18/routing_comparison_2026-11-17.json` has `executed` false and `savings_percent` null.
+- Update 2026-11-28: a live five-policy comparison was run against MiniMax (China endpoint, models M3.1-Flash and M3, no T2) on 20 zlib tasks, one run per policy. `docs/a18/live/routing_live_minimax_cn_2026-11-28.json` has `executed` true and `savings_percent` null. Read `docs/a18/live/ROUTING_LIVE_2026-11-28.md` before quoting any number. The 2026-11-17 record above is unchanged.
 - Standard stress tier: the stopped load remains a failure in `docs/a19/standard_tier.json`. A later run passed the declared floors: `docs/a19/standard_tier_v3.json`.
 - Held-out zlib inputs are in `targets/zlib/held_out/`. They are not blind. `targets/zlib/NON_BLIND.md` is unchanged.
 - The Canterbury corpus under `targets/zlib/published_acceptance/` is a separate check. It is not blind. Expected gzip bytes are not stored.
