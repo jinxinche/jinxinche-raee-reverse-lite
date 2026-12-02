@@ -1,8 +1,24 @@
 # RAEE Reverse Lite
 
-Local evidence ledger for a small reverse-engineering workflow. Version 0.1.0 records requirements, artifacts, observations, claims, retractions, and task state. It does not reimplement zlib. A one-sample static comparison with REA 6.9.0 is in `docs/a18/REA_COMPARISON.md`. That comparison is not a suite score.
+RAEE Reverse Lite is a local evidence ledger for a small reverse-engineering workflow. Version 0.1.0 records requirements, artifacts, observations, claims, retractions, and task state. It does not reimplement zlib, and a checkout of this tool is not proof that a target was improved or verified. A finished command is not a verified claim.
 
 The method reference is [jinxinche/RAEE](https://github.com/jinxinche/RAEE) (read-only). This repository does not modify that one.
+
+This tree ships:
+
+- A Python CLI (`rrl` / `python3 -m raee_reverse`) and an MCP stdio server on an append-only ledger. `accepted_pass` is a derived gate, not a confidence score. `ok: true` means the command finished.
+- Frozen measurements on three real targets (zlib 1.4, Lua 5.4.9, aklomp/base64 0.5.3) and a synthetic dev sample. Some one-sample bars were met. Several speed and parse goals were missed and stay missed.
+- Acceptance checks that the records label as blind or not-blind, including a sealed enwik8 set and a later sealed broad set.
+- A five-policy model-routing harness. The 2026-11-17 record was not executed. A 2026-11-28 live run against MiniMax (China endpoint) was executed. `savings_percent` is null in both records. Read `docs/a18/live/ROUTING_LIVE_2026-11-28.md` before quoting any number from the live run.
+- A one-sample static comparison with REA 6.9.0 in `docs/a18/REA_COMPARISON.md`. That comparison is not a suite score.
+
+Status: 0.1.0, development status Alpha. This release is the Phase 1 foundation, not the full pipeline. Supported Python is 3.11 up to, and not including, 3.16. The core CI matrix is Linux, Windows, and macOS on 3.11 and 3.15. There are no runtime dependencies. Delivery notes, including implemented / executed / unverified / not-done distinctions, are in `docs/DELIVERY.md`.
+
+## 简述
+
+这是一个本地证据账本，用来记录小型逆向工程流程里的需求、产物、观察、主张、撤回和任务状态。它不重新实现 zlib，也不把命令跑完当成验证通过。方法参考是只读的 [jinxinche/RAEE](https://github.com/jinxinche/RAEE)，本仓库不修改那个仓库。
+
+当前版本是 0.1.0（Alpha，Phase 1 基础，不是完整流水线）。账本、沙箱、门禁和若干目标上的冻结测量已经实现并执行过：有的一次性样本达标，有的目标未达标，未达标的记录保持未达标。2026-11-28 对 MiniMax（中国节点）执行过一轮五策略路由对比，`savings_percent` 仍为 null；引用其中任何数字前请先读 `docs/a18/live/ROUTING_LIVE_2026-11-28.md`。更早的 2026-11-17 路由记录仍是未执行。完整交付说明见 `docs/DELIVERY.md`。
 
 ## Install
 
@@ -18,6 +34,18 @@ python3 -m raee_reverse --version
 Python range: 3.11 up to, and not including, 3.16. The core CI matrix is Linux, Windows, and macOS on 3.11 and 3.15. Hosted results are per commit: `docs/ci/12735f05.md` is a failure, and `docs/ci/0a74bed.md`, `docs/ci/c661219.md`, `docs/ci/746addd.md`, and `docs/ci/dce3995.md` are successes for those SHAs.
 
 There are no runtime dependencies. `pytest` is a test extra (`pip install ".[dev]"`).
+
+## Verify
+
+The hosted core workflow installs the package and runs:
+
+```bash
+python3 -m pip install ".[dev]"
+python3 -m pytest -q --tb=line
+python3 tools/check_collection_floor.py
+```
+
+The committed collection floor in `tests/COLLECTED_IDS.txt` is 162 tests. A later section records an earlier 57-test run on this VM; that count is a record of that tree, not the current floor.
 
 ## Minimal CLI
 
@@ -35,6 +63,43 @@ python3 -m raee_reverse --root /tmp/rrl-readme report --out /tmp/rrl-readme/repo
 ```
 
 `tests/test_sandbox_cli.py::test_cli_gate_and_retraction` also runs a linked observation, a passing gate, and a retraction.
+
+## Results at a glance
+
+These figures are already in this repository. They are one-host, one-sample or one-run results unless the linked record says otherwise. No savings percentage is claimed. `savings_percent` stays null.
+
+| Area | Outcome in this tree | Record |
+| --- | --- | --- |
+| zlib LTO / closed minigzip wall-time goal | Missed. Stays missed. | `docs/evidence/zlib_enhancement.json` |
+| zlib crc32 PCLMULQDQ goal | Met on one sample. `stable_improvement` is false. | `docs/evidence/zlib_crc32_goal.json`, `docs/phase4/GOAL_CRC32.md` |
+| minigzip attempts 2 and 3 (sandboxed wall time) | Missed. `stable_improvement` is false. Those misses stay misses. | `docs/phase4/ATTEMPT2_RESULT.md`, `docs/phase4/ATTEMPT3_RESULT.md` |
+| minigzip attempt 4 (in-process inflate/deflate) | Missed (decompress median ratio 1.1347656764517347). Changing the metric did not turn the earlier wall-time misses into passes. `stable_improvement` is false. | `docs/phase4/ATTEMPT4_RESULT.md` |
+| Lua 5.4.9 `luac -p` / `-O3` parse | Missed (median ratio 0.9475223614074023 against 0.90). `stable_improvement` is false. | `docs/phase4/LUA_RESULT.md` |
+| aklomp/base64 0.5.3 README x86 codecs | Met the 0.90 bar on one sample (median ratio 0.652379288319424). `bin/base64` grew from 35568 bytes to 84720 bytes. `stable_improvement` is false. | `docs/phase4/BASE64_RESULT.md` |
+| Held-out zlib inputs | Recorded as a pass. Not blind. | `targets/zlib/NON_BLIND.md`, `docs/evidence/held_out_check.json` |
+| Canterbury published-corpus check | Recorded as a pass. Not blind. Expected gzip bytes are not stored. | `targets/zlib/published_acceptance/` |
+| enwik8 acceptance | Sealed before the frozen binaries were run. `blind` is true. | `docs/evidence/BLIND_ACCEPTANCE.md` |
+| Broad blind set (SQLite 3.54.1 Linux x64 tools and NIST STS 2.1.2 data) | Sealed before those candidates were run. The enwik8 records are unchanged. Canterbury stays `blind` false. | `targets/zlib/blind_broad/` |
+| Five-policy routing, 2026-11-17 | Not executed. `executed` false. `savings_percent` null. | `docs/a18/routing_comparison_2026-11-17.json` |
+| Five-policy routing, 2026-11-28, MiniMax China endpoint | Executed: 20 zlib tasks, one run per policy, models M3.1-Flash and M3, no T2. `executed` true. `savings_percent` null. Read the linked note before quoting any number. | `docs/a18/live/ROUTING_LIVE_2026-11-28.md`, `docs/a18/live/routing_live_minimax_cn_2026-11-28.json` |
+| REA 6.9.0 | One-sample static comparison, not a suite score. A 2026-11-17 runtime run scored four pairs and is not a ranking. | `docs/a18/REA_COMPARISON.md`, `docs/a18/REA_RUNTIME_2026-11-17.md` |
+| Standard stress tier | An earlier load remains a failure. A later run passed the declared floors. | `docs/a19/standard_tier.json`, `docs/a19/standard_tier_v3.json` |
+| Extended stress tier | Passed the floors declared in `docs/a19/EXTENDED_TIER_BUDGET.md`. The earlier standard-tier failures stay failures. | `docs/a19/extended_tier.json` |
+
+Unverified, among other items listed in `docs/DELIVERY.md` and the live routing note: whether the same ratios or routing would hold on another host, with a larger output cap, or on repeated runs; how MiniMax billed timed-out requests and this key; and any savings figure. There is no T2 model, so the by-task-type policy could not serve `explain` tasks. `rizin` was not on `PATH`.
+
+## Where evidence lives
+
+- Delivery and four-way status: `docs/DELIVERY.md`.
+- How the evidence model works: `docs/RAEE_IN_THIS_SYSTEM.md`.
+- Target pins and phase notes: `docs/phase0/`, `docs/phase2/`, `docs/phase4/`.
+- Frozen measurement records: `docs/evidence/`.
+- REA and routing records: `docs/a18/`, with the live MiniMax run under `docs/a18/live/`.
+- Stress-tier records: `docs/a19/`.
+- Hosted CI notes for recorded SHAs: `docs/ci/`.
+- Task graph: `docs/tasks/graph.json`. One agent wrote those states. A scheduler `SUCCEEDED` is not `accepted_pass`.
+- Optional isolation, engine, and compiler checks: `docs/optional/CHECKS.md`.
+- Layout: `src/raee_reverse/` (library and CLI), `tools/` (measurement and check scripts), `tests/` (core suite), `targets/` (pinned trees and acceptance sets), `config/` (model profiles and prices), `generated/` and `repro/` (baselines).
 
 ## What was executed
 
