@@ -49,6 +49,21 @@ The parser kept a function only when offset was an int. Radare2 6.0.7 aflj store
 The Ubuntu 26.04 package `radare2 6.0.7+ds-1` was executed here: false. the resolute amd64v3 package requires GLIBC_2.42 and did not start on this host.
 `accepted_pass` is false. Record: `docs/evidence/radare2_607_main.json`.
 
+## Rizin backup engine
+
+Install runnable: true. Version line: `rizin 0.8.2 @ linux-x86-64, package: 0.8.2 (RizinOrg)`. dpkg: `rizin 0.8.2-1 install ok installed`.
+Ubuntu archive lists contain package rizin: False. radare2 installed for this run: false.
+r2pipe version: 2.1.0. Selected binary: `rizin`. rizin on PATH: true. radare2 on PATH: false.
+`parity_executed` is true. `identical` is False. `accepted_pass` is false. `savings_percent` is null.
+Every normalized disagreement is listed in `docs/evidence/engine_parity_rizin.json`. Counts: only_ghidra=12, only_backup=11, entry_disagreements=157, entry_matches=0.
+Names only in the Ghidra export: _ITM_deregisterTMCloneTable, _ITM_registerTMCloneTable, __cxa_finalize, __gmon_start__, __libc_start_main, _start, deflateInit2_, deflateInit_, frame_dummy, gzgetc_, inflateInit2_, inflateInit_
+Names only in the rizin list: deflateInit, deflateInit2, entry.init0, entry0, fcn.00001210, file_compress.cold, gz_compress.cold, gzgetc_0x3710, inflateInit, inflateInit2, main.cold
+Program entry disagreement: `{"ghidra": 1054672, "backup": 6096, "missing": false}`.
+The 127 single-address entry disagreements differ by ghidra_minus_backup=1048576. After subtracting that constant, identical is False, entry_matches=127, remaining entry_disagreements=30.
+Rizin program entry matches the ELF header: True. Analysis commands: ['aa', 'aflj', 'iej']. `same_binary` is true.
+r2pipe's hello command `?V` was not a rizin command. The stderr tail is in the JSON. The function list was still returned.
+Record: `docs/evidence/engine_parity_rizin.json`. The radare2 record above was not rewritten.
+
 ## Compiler gzip bytes
 
 gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0. clang: Ubuntu clang version 18.1.3 (1ubuntu1).

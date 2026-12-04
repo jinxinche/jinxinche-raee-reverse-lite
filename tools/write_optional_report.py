@@ -115,6 +115,70 @@ def main() -> int:
             f"{schema['ubuntu_package_not_executed_because']}."
         )
         lines.append("`accepted_pass` is false. Record: `docs/evidence/radare2_607_main.json`.")
+    rizin_path = ROOT / "docs" / "evidence" / "engine_parity_rizin.json"
+    if rizin_path.is_file():
+        rizin = json.loads(rizin_path.read_text(encoding="utf-8"))
+        install = rizin["install"]
+        locate = rizin["backup"]["locate"]
+        lines.append("")
+        lines.append("## Rizin backup engine")
+        lines.append("")
+        lines.append(
+            f"Install runnable: {_flag(bool(install['rizin_runnable']))}. "
+            f"Version line: `{install.get('rizin_version_line')}`. "
+            f"dpkg: `{install.get('dpkg_rizin')}`."
+        )
+        lines.append(
+            f"Ubuntu archive lists contain package rizin: {install.get('ubuntu_archive_lists_contain_package_rizin')}. "
+            f"radare2 installed for this run: {_flag(bool(install.get('radare2_installed_for_this_run')))}."
+        )
+        lines.append(
+            f"r2pipe version: {locate.get('r2pipe_version')}. "
+            f"Selected binary: `{locate.get('binary')}`. "
+            f"rizin on PATH: {_flag(bool(locate.get('rizin_on_path')))}. "
+            f"radare2 on PATH: {_flag(bool(locate.get('radare2_on_path')))}."
+        )
+        lines.append(
+            f"`parity_executed` is {_flag(bool(rizin['parity_executed']))}. "
+            f"`identical` is {rizin['identical']}. "
+            f"`accepted_pass` is false. "
+            f"`savings_percent` is null."
+        )
+        if rizin.get("disagreements"):
+            counts = rizin["disagreements"]["counts"]
+            lines.append(
+                "Every normalized disagreement is listed in `docs/evidence/engine_parity_rizin.json`. "
+                f"Counts: only_ghidra={counts['only_ghidra']}, only_backup={counts['only_backup']}, "
+                f"entry_disagreements={counts['entry_disagreements']}, entry_matches={counts['entry_matches']}."
+            )
+            lines.append("Names only in the Ghidra export: " + ", ".join(rizin["disagreements"]["only_ghidra"]))
+            lines.append("Names only in the rizin list: " + ", ".join(rizin["disagreements"]["only_backup"]))
+            lines.append(
+                f"Program entry disagreement: `{json.dumps(rizin['disagreements']['program_entry_disagreement'])}`."
+            )
+            base = rizin["disagreements"].get("address_base")
+            if base:
+                after = base["after"]
+                lines.append(
+                    f"The {base['single_address_pairs']} single-address entry disagreements differ by ghidra_minus_backup={base['ghidra_minus_backup']}. "
+                    f"After subtracting that constant, identical is {after['identical']}, entry_matches={after['entry_matches']}, "
+                    f"remaining entry_disagreements={after['counts']['entry_disagreements']}."
+                )
+            lines.append(
+                f"Rizin program entry matches the ELF header: {rizin.get('backup_entry_matches_elf')}. "
+                f"Analysis commands: {rizin['backup']['analysis'].get('analysis_commands')}. "
+                f"`same_binary` is {_flag(bool(rizin['same_binary']))}."
+            )
+        else:
+            lines.append("No rizin function-list comparison was stored. The limitations in the JSON say why.")
+        stderr = str(rizin.get("backup", {}).get("stderr_tail") or "")
+        if "?V" in stderr:
+            lines.append(
+                "r2pipe's hello command `?V` was not a rizin command. The stderr tail is in the JSON. The function list was still returned."
+            )
+        lines.append(
+            "Record: `docs/evidence/engine_parity_rizin.json`. The radare2 record above was not rewritten."
+        )
     lines.append("")
     lines.append("## Compiler gzip bytes")
     lines.append("")
