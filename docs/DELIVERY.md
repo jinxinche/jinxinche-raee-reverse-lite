@@ -13,6 +13,12 @@ Pinned in `782cd114e8a4a19a801cca5652c187f5f0e33304` before either program was b
 
 jq 1.x and Lua 5.5.1 were not substituted after these numbers.
 
+## Lua parse attempt 2, 2026-12-04
+
+A new goal was frozen in `ac928b6c79deac755c7cf39422c88ec164752af9` before its candidate was built. It does not change the row above. The candidate is `make linux MYCFLAGS="-O3 -flto" MYLDFLAGS=-flto` on this host (`Linux 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 16:05:40 UTC 2026 x86_64`), not a re-run of `MYCFLAGS=-O3` and not a comparison against that row's baseline. Median 14188187 / 15723748 = 0.9023412865685713 against 0.90. Correct. `enhancement_met` false. `stable_improvement` false. `attempt_status` `closed_missed`. `docs/phase4/LUA_ATTEMPT2_RESULT.md`. `docs/evidence/lua_parse_attempt2.json`. The closed miss stays missed. Lua 5.5.x was not substituted. `savings_percent` was not computed.
+
+On this slice, after that measurement, `python3 -m pip install ".[dev]"` and `python3 -m pytest -q --tb=line` : 164 passed in 10.00s. `python3 tools/check_collection_floor.py` printed `collection floor matches 164 tests`.
+
 ## Versions
 
 - Tool: `raee-reverse-lite` 0.1.0.
@@ -52,6 +58,7 @@ jq 1.x and Lua 5.5.1 were not substituted after these numbers.
 - Extended probe: `python3 tools/probe_extended_tier.py /tmp/a19-extended-probe /tmp/a19-extended-probe.json`. Finished in 2.851 seconds. Projected 2336.889 seconds and 2,719,779,400 directory bytes. `start_allowed` true. `docs/a19/extended_probe.json`.
 - Extended tier: `python3 tools/run_extended_tier.py /tmp/a19-extended /tmp/a19-extended-result.json /tmp/checksum_cli /tmp/a19-extended-probe.json`. `extended_tier_executed` true and `extended_tier_pass` true. Load 170.475 seconds, mixed 1801.876 seconds, 250,006 relations, 10,002 claims, 100,032 observations, 20 target runs, directory 682,324,385 bytes. Load P50/P95/P99 seconds: 0.000200465, 0.001171793, 0.004716798 (sample size 360,000). Mixed P50/P95/P99 seconds: 0.000451200, 0.518006233, 2.978321967 (sample size 13,081). `docs/a19/extended_tier.json`.
 - Lua 5.4.9 `luac -p` and aklomp/base64 0.5.3 are the table at the top of this file. Those missed and met figures are unchanged. `stable_improvement` false for both. jq 1.x and Lua 5.5.1 were not substituted.
+- Lua parse attempt 2, 2026-12-04: `python3 tools/measure_lua_parse_attempt2.py /tmp/lua-parse-attempt2 /tmp/lua-parse-attempt2.json`. New host, new goal, candidate `make linux MYCFLAGS="-O3 -flto" MYLDFLAGS=-flto`. Median ratio 0.9023412865685713 against 0.90. Correct. `enhancement_met` false. `stable_improvement` false. `attempt_status` `closed_missed`. `docs/evidence/lua_parse_attempt2.json`. The closed Lua `-O3` miss stays missed.
 - Live five-policy comparison, 2026-11-28, MiniMax China endpoint: `executed` true. `savings_percent` null. `docs/a18/live/routing_live_minimax_cn_2026-11-28.json`. Read `docs/a18/live/ROUTING_LIVE_2026-11-28.md` before quoting any number from that run. The 2026-11-15 and 2026-11-17 routing records stay `executed` false and `savings_percent` null.
 - Sealed enwik8 acceptance, and a later sealed broad set (SQLite 3.54.1 Linux x64 tools and NIST STS 2.1.2 data). `blind` is true on those records. `docs/evidence/BLIND_ACCEPTANCE.md`. `targets/zlib/blind_broad/`. Held-out and Canterbury stay `blind` false.
 - Network isolation on the recording host: `unshare -rn` was confirmed. A loopback connect succeeded outside it and failed inside it with errno 101. `network_isolated` is true. `network_namespace` is true. `accepted_pass` is false. `bwrap` and seccomp were not tried after that confirmation. On that same record, `unshare -n` returned `Operation not permitted`. The isolation result on that record is the confirmed `unshare -rn` run. `docs/phase0/ENVIRONMENT.md` records the same `unshare -n` failure on 2026-11-14. `docs/evidence/network_isolation.json`. `docs/optional/CHECKS.md`.
