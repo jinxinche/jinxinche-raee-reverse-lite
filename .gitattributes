@@ -68,4 +68,7 @@ targets/zlib/blind_broad/*.zip -text
 docs/evidence/blind_broad_*.json text eol=lf
 docs/a18/live/*.json text eol=lf
 docs/a18/live/*.md text eol=lf
+docs/a18/live/run_2026-12-04/*.json text eol=lf
+docs/a18/live/run_2026-12-04/*.md text eol=lf
+docs/a18/live/run_2026-12-04/*.txt text eol=lf
 config/live/*.json text eol=lf

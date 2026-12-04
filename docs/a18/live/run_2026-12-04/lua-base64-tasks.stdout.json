@@ -1,0 +1,29 @@
+{
+ "completed": true,
+ "guard_tripped": null,
+ "total_cost_cny": "0.16702890",
+ "policies": {
+  "fixed_high_tier": {
+   "correct": 1.0,
+   "cost": "0.05319216"
+  },
+  "fixed_economy": {
+   "correct": 1.0,
+   "cost": "0.0247734"
+  },
+  "fixed_by_task_type": {
+   "correct": 0.8333333333333334,
+   "cost": "0.0220740"
+  },
+  "auto_difficulty_routing": {
+   "correct": 1.0,
+   "cost": "0.05175992"
+  },
+  "auto_routing_plus_context_optimization": {
+   "correct": 1.0,
+   "cost": "0.01522942"
+  }
+ },
+ "savings_percent": null,
+ "stable_improvement": false
+}

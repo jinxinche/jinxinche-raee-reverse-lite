@@ -1,0 +1,30 @@
+{
+ "dry_run": true,
+ "executed": false,
+ "model_calls": 0,
+ "variant_id": "repeats-length-subset",
+ "labeled_variant": true,
+ "tasks_file": "docs/a18/live/tasks_2026-11-28.json",
+ "tasks_sha256": "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7",
+ "tasks_selected": 4,
+ "task_ids": [
+  "explain-adler-ff-5553",
+  "counter-adler-halves",
+  "counter-adler-sum1-zero",
+  "counter-crc-linearity"
+ ],
+ "repeats": 3,
+ "max_completion_tokens": 6000,
+ "spend_cap_cny": "4",
+ "deadline_minutes": 90.0,
+ "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+ "tier_map": {
+  "T1": "MiniMax-M3.1-Flash",
+  "T3": "MiniMax-M3"
+ },
+ "no_t2_profile": true,
+ "savings_percent": null,
+ "stable_improvement": false,
+ "spec": "docs/a18/live/SPEC_VARIANTS_2026-12-04.md",
+ "closed_default": false
+}
