@@ -45,7 +45,7 @@ python3 -m pytest -q --tb=line
 python3 tools/check_collection_floor.py
 ```
 
-The committed collection floor in `tests/COLLECTED_IDS.txt` is 162 tests. A later section records an earlier 57-test run on this VM; that count is a record of that tree, not the current floor.
+The committed collection floor in `tests/COLLECTED_IDS.txt` is 164 tests. A later section records an earlier 57-test run on this VM; that count is a record of that tree, not the current floor.
 
 ## Minimal CLI
 
@@ -75,6 +75,7 @@ These figures are already in this repository. They are one-host, one-sample or o
 | minigzip attempts 2 and 3 (sandboxed wall time) | Missed. `stable_improvement` is false. Those misses stay misses. | `docs/phase4/ATTEMPT2_RESULT.md`, `docs/phase4/ATTEMPT3_RESULT.md` |
 | minigzip attempt 4 (in-process inflate/deflate) | Missed (decompress median ratio 1.1347656764517347). Changing the metric did not turn the earlier wall-time misses into passes. `stable_improvement` is false. | `docs/phase4/ATTEMPT4_RESULT.md` |
 | Lua 5.4.9 `luac -p` / `-O3` parse | Missed (median ratio 0.9475223614074023 against 0.90). `stable_improvement` is false. | `docs/phase4/LUA_RESULT.md` |
+| Lua 5.4.9 `luac -p` / `-O3 -flto` parse, 2026-12-04 | Missed on a new host (median ratio 0.9023412865685713 against 0.90). The closed `-O3` miss stays missed. `stable_improvement` is false. | `docs/phase4/LUA_ATTEMPT2_RESULT.md` |
 | aklomp/base64 0.5.3 README x86 codecs | Met the 0.90 bar on one sample (median ratio 0.652379288319424). `bin/base64` grew from 35568 bytes to 84720 bytes. `stable_improvement` is false. | `docs/phase4/BASE64_RESULT.md` |
 | Held-out zlib inputs | Recorded as a pass. Not blind. | `targets/zlib/NON_BLIND.md`, `docs/evidence/held_out_check.json` |
 | Canterbury published-corpus check | Recorded as a pass. Not blind. Expected gzip bytes are not stored. | `targets/zlib/published_acceptance/` |
@@ -114,6 +115,7 @@ Unverified, among other items listed in `docs/DELIVERY.md` and the live routing 
 - Minigzip attempt 3 missed that bar again: `docs/phase4/ATTEMPT3_RESULT.md`. Decompress median ratio 0.9977490944434495. `stable_improvement` is false.
 - Two later real targets, pinned before they were built: Lua 5.4.9 `luac -p` and aklomp/base64 0.5.3. They are not the synthetic dev sample. Notes: `docs/phase2/LUA.md` and `docs/phase2/BASE64.md`.
 - The Lua `-O3` parse goal missed: median ratio 0.9475223614074023 against 0.90. `docs/phase4/LUA_RESULT.md`. `stable_improvement` is false.
+- Lua parse attempt 2, frozen in `ac928b6c79deac755c7cf39422c88ec164752af9` before the build, missed on this host: median ratio 0.9023412865685713 against 0.90. Correct. `stable_improvement` is false. `docs/phase4/LUA_ATTEMPT2_RESULT.md`. The closed `-O3` miss stays missed.
 - The base64 x86-codec goal met its 0.90 bar on one sample: median ratio 0.652379288319424. `bin/base64` grew from 35568 bytes to 84720 bytes. `docs/phase4/BASE64_RESULT.md`. `stable_improvement` is false.
 - Minigzip attempt 4 clocks in-process inflate and deflate instead of sandboxed wall time: `docs/phase4/ATTEMPT4_RESULT.md`. Decompress median ratio 1.1347656764517347. The earlier wall-time misses stay misses. `stable_improvement` is false.
 - REA 6.9.0 static comparison: `docs/a18/REA_COMPARISON.md`. The 2026-11-15 runtime attempt did not become a comparison. A 2026-11-17 run scored four pairs and is not a ranking: `docs/a18/REA_RUNTIME_2026-11-17.md`.
