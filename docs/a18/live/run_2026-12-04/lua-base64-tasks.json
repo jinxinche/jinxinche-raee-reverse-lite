@@ -1,0 +1,1822 @@
+{
+ "executed": true,
+ "completed": true,
+ "guard_tripped": null,
+ "policy_errors": null,
+ "reduced_subset": false,
+ "tasks_run": 6,
+ "tasks_file": "docs/a18/live/tasks_lua_base64_2026-12-04.json",
+ "spec": "docs/a18/live/SPEC_VARIANTS_2026-12-04.md",
+ "savings_percent": null,
+ "high_tier_answers_are_ground_truth": false,
+ "counts_as_project_comparison": true,
+ "provider": "minimax",
+ "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+ "endpoint_host": "api.minimaxi.com",
+ "models_listed_by_endpoint": [
+  "MiniMax-M4",
+  "MiniMax-M3.1-Flash",
+  "MiniMax-M3",
+  "MiniMax-M2.7",
+  "MiniMax-M2.7-highspeed",
+  "MiniMax-M2.5",
+  "MiniMax-M2.5-highspeed",
+  "MiniMax-M2.1",
+  "MiniMax-M2.1-highspeed",
+  "MiniMax-M2"
+ ],
+ "tier_map": {
+  "T1": "MiniMax-M3.1-Flash",
+  "T3": "MiniMax-M3"
+ },
+ "no_t2_profile": true,
+ "price_source": {
+  "url": "https://platform.minimaxi.com/docs/guides/pricing-paygo",
+  "retrieved_at_utc": "2026-11-28T10:53:38Z",
+  "page_sha256": "c64641b0fade4367567708aab2eaa74915b90986a0cd67efbbb14249b934f64a",
+  "currency": "CNY",
+  "prices": {
+   "MiniMax-M3.1-Flash": {
+    "input_per_million": "1.00",
+    "output_per_million": "4.00",
+    "cache_read_per_million": "0.10"
+   },
+   "MiniMax-M3": {
+    "input_per_million": "2.10",
+    "output_per_million": "8.40",
+    "cache_read_per_million": "0.42"
+   }
+  }
+ },
+ "started_at": {
+  "utc": "2026-12-04T09:26:17Z",
+  "asia_shanghai": "2026-12-04T17:26:17+08:00"
+ },
+ "finished_at": {
+  "utc": "2026-12-04T09:26:46Z",
+  "asia_shanghai": "2026-12-04T17:26:46+08:00"
+ },
+ "wall_seconds": 29.010201692581177,
+ "concurrency": {
+  "policies_in_parallel": 5,
+  "calls_within_policy": "sequential",
+  "repeats_within_policy": "not_repeated"
+ },
+ "request_settings": {
+  "max_completion_tokens": 6000,
+  "connect_timeout": 10.0,
+  "read_timeout": 150.0,
+  "retries": 3,
+  "backoff_seconds": 2.0
+ },
+ "total_list_price_cost_cny_all_policies": "0.16702890",
+ "spend_cap_cny": "4",
+ "cost_note": "List-price equivalent in CNY from response token counts. The key may be a plan key billed in quota.",
+ "measured_cost_ratio_vs_fixed_high_tier": {
+  "fixed_high_tier": "1",
+  "fixed_economy": "0.4657340480251224992555293863",
+  "fixed_by_task_type": "0.4149859678569172599871860816",
+  "auto_difficulty_routing": "0.9730742274801399303957575703",
+  "auto_routing_plus_context_optimization": "0.2863094862099978643469263140"
+ },
+ "ratio_note": "Ratio of two measured totals on this run. It is not a savings claim and savings_percent stays null.",
+ "retries_total": 0,
+ "call_log": [
+  {
+   "task_id": "lua-locate-version-release-num",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 101,
+   "request_id": "0761ba3a1e4504477b2c40af1d0d0cfb",
+   "prompt_tokens_total": 7514,
+   "cached_tokens": 0
+  },
+  {
+   "task_id": "lua-locate-version-release-num",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 38,
+   "request_id": "0761ba3b6939106c94503068dc1ad1f2",
+   "prompt_tokens_total": 7518,
+   "cached_tokens": 7424
+  },
+  {
+   "task_id": "lua-locate-version-release-num",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 42,
+   "request_id": "0761ba3be059ff4145584c7085c354f4",
+   "prompt_tokens_total": 7518,
+   "cached_tokens": 7424
+  },
+  {
+   "task_id": "lua-locate-version-release-num",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 81,
+   "request_id": "0761ba3b43724ef300545e4093bc13e9",
+   "prompt_tokens_total": 7518,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "lua-locate-version-release-num",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 24,
+   "request_id": "0761ba3b948c63118b7d08ad0c6e63a3",
+   "prompt_tokens_total": 445,
+   "cached_tokens": 0
+  },
+  {
+   "task_id": "lua-structure-debug-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 93,
+   "request_id": "0761ba3d5be57967587b7401ac4c3c5b",
+   "prompt_tokens_total": 714,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "lua-structure-debug-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 157,
+   "request_id": "0761ba3df7370ff423f594f5880f517f",
+   "prompt_tokens_total": 7512,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "lua-structure-debug-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 120,
+   "request_id": "0761ba3c285b0ec82b4f3b480088653a",
+   "prompt_tokens_total": 7512,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "lua-structure-debug-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 184,
+   "request_id": "0761ba3d06e8954b6186e1b8dc2ea771",
+   "prompt_tokens_total": 7512,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "lua-conflict-version-notes",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 102,
+   "request_id": "0761ba4043c755a42dbe7e8ec746163f",
+   "prompt_tokens_total": 7555,
+   "cached_tokens": 197
+  },
+  {
+   "task_id": "lua-conflict-version-notes",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 82,
+   "request_id": "0761ba3f843b795d65341cb11f4be171",
+   "prompt_tokens_total": 478,
+   "cached_tokens": 193
+  },
+  {
+   "task_id": "lua-conflict-version-notes",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 80,
+   "request_id": "0761ba40082632a09cd49190538cecdb",
+   "prompt_tokens_total": 7551,
+   "cached_tokens": 193
+  },
+  {
+   "task_id": "lua-conflict-version-notes",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 129,
+   "request_id": "0761ba415e3f9a1755c4c28e620c48c7",
+   "prompt_tokens_total": 7551,
+   "cached_tokens": 7550
+  },
+  {
+   "task_id": "lua-structure-debug-members",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 145,
+   "request_id": "0761ba3c15accbcf8bc4e7de770491e4",
+   "prompt_tokens_total": 7508,
+   "cached_tokens": 193
+  },
+  {
+   "task_id": "base64-locate-force-plain",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 184,
+   "request_id": "0761ba427a1b89377bc7e8e1eef7b6dc",
+   "prompt_tokens_total": 446,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-locate-force-plain",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 103,
+   "request_id": "0761ba42cffa1a3aca7cb8ef04f210e6",
+   "prompt_tokens_total": 2369,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-locate-force-plain",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 77,
+   "request_id": "0761ba42471266b09c016e9e641487d7",
+   "prompt_tokens_total": 2369,
+   "cached_tokens": 2304
+  },
+  {
+   "task_id": "base64-locate-force-plain",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 32,
+   "request_id": "0761ba438517bd4c9d35277daa861e1b",
+   "prompt_tokens_total": 2369,
+   "cached_tokens": 2304
+  },
+  {
+   "task_id": "lua-conflict-version-notes",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 67,
+   "request_id": "0761ba43040ad2bc23d708edd03ac439",
+   "prompt_tokens_total": 7551,
+   "cached_tokens": 7550
+  },
+  {
+   "task_id": "base64-structure-state-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 0,
+   "request_id": "0761ba44e89e356841a094e52441518d",
+   "prompt_tokens_total": 2350,
+   "cached_tokens": 197
+  },
+  {
+   "task_id": "base64-structure-state-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 0,
+   "request_id": "0761ba44280e75e9e6dd3e18b8440f42",
+   "prompt_tokens_total": 2350,
+   "cached_tokens": 2349
+  },
+  {
+   "task_id": "base64-structure-state-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 75,
+   "request_id": "0761ba44a56b697d9410a57e5da18af7",
+   "prompt_tokens_total": 2350,
+   "cached_tokens": 2349
+  },
+  {
+   "task_id": "base64-locate-force-plain",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 32,
+   "request_id": "0761ba45719c34dbd2ae69c9d3d44a42",
+   "prompt_tokens_total": 2365,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-structure-state-members",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 78,
+   "request_id": "0761ba44571819a2e52c114c42795b56",
+   "prompt_tokens_total": 401,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-explain-encode-hi",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 172,
+   "request_id": "0761ba46878f7e22bd6c9b07d472f695",
+   "prompt_tokens_total": 3484,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-structure-state-members",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 122,
+   "request_id": "0761ba47d68c1191911034716bb9d645",
+   "prompt_tokens_total": 2346,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-explain-encode-hi",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 207,
+   "request_id": "0761ba4a8059550bbbf5601edae8d6a8",
+   "prompt_tokens_total": 3480,
+   "cached_tokens": 3479
+  },
+  {
+   "task_id": "base64-explain-encode-hi",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 918,
+   "request_id": "0761ba48765635a66467705a8928a6ce",
+   "prompt_tokens_total": 765,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "base64-explain-encode-hi",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1818,
+   "request_id": "0761ba4537f7e958ec89041665634fa7",
+   "prompt_tokens_total": 3480,
+   "cached_tokens": 193
+  }
+ ],
+ "environment": {
+  "python": "3.13.5",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "requests": "2.34.2"
+ },
+ "policies": {
+  "fixed_high_tier": {
+   "policy": "fixed_high_tier",
+   "executed_harness": true,
+   "counts_as_project_comparison": true,
+   "live_models": true,
+   "savings_percent": null,
+   "high_tier_answers_are_ground_truth": false,
+   "tasks": 6,
+   "correct_completion_rate": 1.0,
+   "unsupported_conclusion_rate": 0.0,
+   "coverage": 1.0,
+   "unfinished_rate": 0.0,
+   "total_cost": {
+    "status": "known",
+    "amount": "0.05319216"
+   },
+   "input_tokens": 19286,
+   "output_tokens": 937,
+   "other_billed_tokens": 11478,
+   "cost_per_success": "0.00886536",
+   "latency_seconds": [
+    2.4008515149980667,
+    6.984969237000769,
+    1.8439575169977616,
+    1.7876783510000678,
+    3.3310653629996523,
+    3.563742219001142
+   ],
+   "routing_overhead_seconds": 1.82290023076348e-05,
+   "upgrade_rate": 0.0,
+   "upgrade_success_rate": null,
+   "wrong_downgrade_rate": 0.0,
+   "unnecessary_upgrade_rate": 0.0,
+   "cancelled_calls": 0,
+   "rows": [
+    {
+     "task_id": "lua-locate-version-release-num",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 7514,
+       "output_tokens": 150,
+       "other_billed_tokens": 0,
+       "latency_seconds": 2.4008515149980667,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0170394",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "50409"
+      }
+     ],
+     "routing_overhead_seconds": 9.575000149197876e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-structure-debug-members",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 7315,
+       "output_tokens": 181,
+       "other_billed_tokens": 193,
+       "latency_seconds": 6.984969237000769,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.01696296",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "17"
+      }
+     ],
+     "routing_overhead_seconds": 2.119999408023432e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-conflict-version-notes",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 1,
+       "output_tokens": 104,
+       "other_billed_tokens": 7550,
+       "latency_seconds": 1.8439575169977616,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0040467",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "B"
+      }
+     ],
+     "routing_overhead_seconds": 1.5209989214781672e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-locate-force-plain",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 2237,
+       "output_tokens": 74,
+       "other_billed_tokens": 128,
+       "latency_seconds": 1.7876783510000678,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.00537306",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "8"
+      }
+     ],
+     "routing_overhead_seconds": 1.7120000848080963e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-structure-state-members",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 2218,
+       "output_tokens": 163,
+       "other_billed_tokens": 128,
+       "latency_seconds": 3.3310653629996523,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.00608076",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "4"
+      }
+     ],
+     "routing_overhead_seconds": 1.6420017345808446e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-explain-encode-hi",
+     "policy": "fixed_high_tier",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 3,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 1,
+       "output_tokens": 265,
+       "other_billed_tokens": 3479,
+       "latency_seconds": 3.563742219001142,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.00368928",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 3,
+       "answer": "aGk="
+      }
+     ],
+     "routing_overhead_seconds": 1.6590020095463842e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    }
+   ],
+   "by_task_type": {
+    "locate": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "structure": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "conflict": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    },
+    "explain": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    }
+   },
+   "cost_cny_all_prompt_tokens_at_input_price": "0.0724752",
+   "latency_summary_seconds": {
+    "calls": 6,
+    "median": 2.8659584389988595,
+    "p95": 6.984969237000769,
+    "max": 6.984969237000769,
+    "sum": 19.91226420199746
+   },
+   "tiers_called": [
+    "T3"
+   ],
+   "models_called": [
+    "MiniMax-M3"
+   ],
+   "calls_total": 6,
+   "calls_with_error": 0
+  },
+  "fixed_economy": {
+   "policy": "fixed_economy",
+   "executed_harness": true,
+   "counts_as_project_comparison": true,
+   "live_models": true,
+   "savings_percent": null,
+   "high_tier_answers_are_ground_truth": false,
+   "tasks": 6,
+   "correct_completion_rate": 1.0,
+   "unsupported_conclusion_rate": 0.0,
+   "coverage": 1.0,
+   "unfinished_rate": 0.0,
+   "total_cost": {
+    "status": "known",
+    "amount": "0.0247734"
+   },
+   "input_tokens": 20434,
+   "output_tokens": 826,
+   "other_billed_tokens": 10354,
+   "cost_per_success": "0.0041289",
+   "latency_seconds": [
+    2.6262568369966175,
+    3.0191031850008585,
+    2.718381765000231,
+    2.160131081000145,
+    1.1935009580010956,
+    4.13437938000061
+   ],
+   "routing_overhead_seconds": 1.8404996808385476e-05,
+   "upgrade_rate": 0.0,
+   "upgrade_success_rate": null,
+   "wrong_downgrade_rate": 0.16666666666666666,
+   "unnecessary_upgrade_rate": 0.0,
+   "cancelled_calls": 0,
+   "rows": [
+    {
+     "task_id": "lua-locate-version-release-num",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 94,
+       "output_tokens": 90,
+       "other_billed_tokens": 7424,
+       "latency_seconds": 2.6262568369966175,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0011964",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "50409"
+      }
+     ],
+     "routing_overhead_seconds": 8.908999006962404e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-structure-debug-members",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 7384,
+       "output_tokens": 177,
+       "other_billed_tokens": 128,
+       "latency_seconds": 3.0191031850008585,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0081048",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "17"
+      }
+     ],
+     "routing_overhead_seconds": 1.7380007193423808e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-conflict-version-notes",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 7358,
+       "output_tokens": 151,
+       "other_billed_tokens": 197,
+       "latency_seconds": 2.718381765000231,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0079817",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "B"
+      }
+     ],
+     "routing_overhead_seconds": 1.9289982446935028e-06,
+     "wrong_downgrade": true,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-locate-force-plain",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 2241,
+       "output_tokens": 147,
+       "other_billed_tokens": 128,
+       "latency_seconds": 2.160131081000145,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0028418",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "8"
+      }
+     ],
+     "routing_overhead_seconds": 2.1990017557982355e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-structure-state-members",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 1,
+       "output_tokens": 21,
+       "other_billed_tokens": 2349,
+       "latency_seconds": 1.1935009580010956,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0003199",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "4"
+      }
+     ],
+     "routing_overhead_seconds": 1.8539976736065e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-explain-encode-hi",
+     "policy": "fixed_economy",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 3,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 3356,
+       "output_tokens": 240,
+       "other_billed_tokens": 128,
+       "latency_seconds": 4.13437938000061,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0043288",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 3,
+       "answer": "aGk="
+      }
+     ],
+     "routing_overhead_seconds": 1.7759994079824537e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    }
+   ],
+   "by_task_type": {
+    "locate": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "structure": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "conflict": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    },
+    "explain": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    }
+   },
+   "cost_cny_all_prompt_tokens_at_input_price": "0.034092",
+   "latency_summary_seconds": {
+    "calls": 6,
+    "median": 2.6723193009984243,
+    "p95": 4.13437938000061,
+    "max": 4.13437938000061,
+    "sum": 15.851753205999557
+   },
+   "tiers_called": [
+    "T1"
+   ],
+   "models_called": [
+    "MiniMax-M3.1-Flash"
+   ],
+   "calls_total": 6,
+   "calls_with_error": 0
+  },
+  "fixed_by_task_type": {
+   "policy": "fixed_by_task_type",
+   "executed_harness": true,
+   "counts_as_project_comparison": true,
+   "live_models": true,
+   "savings_percent": null,
+   "high_tier_answers_are_ground_truth": false,
+   "tasks": 6,
+   "correct_completion_rate": 0.8333333333333334,
+   "unsupported_conclusion_rate": 0.0,
+   "coverage": 0.8333333333333334,
+   "unfinished_rate": 0.16666666666666666,
+   "total_cost": {
+    "status": "known",
+    "amount": "0.0220740"
+   },
+   "input_tokens": 14841,
+   "output_tokens": 700,
+   "other_billed_tokens": 12459,
+   "cost_per_success": "0.0044148",
+   "latency_seconds": [
+    2.6669835899992904,
+    3.8075144219983486,
+    2.3254377630000818,
+    1.8450438150030095,
+    1.7171288620011183
+   ],
+   "routing_overhead_seconds": 2.314799712621607e-05,
+   "upgrade_rate": 0.0,
+   "upgrade_success_rate": null,
+   "wrong_downgrade_rate": 0.0,
+   "unnecessary_upgrade_rate": 0.0,
+   "cancelled_calls": 0,
+   "rows": [
+    {
+     "task_id": "lua-locate-version-release-num",
+     "policy": "fixed_by_task_type",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 7390,
+       "output_tokens": 127,
+       "other_billed_tokens": 128,
+       "latency_seconds": 2.6669835899992904,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0079108",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "50409"
+      }
+     ],
+     "routing_overhead_seconds": 8.244998753070831e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-structure-debug-members",
+     "policy": "fixed_by_task_type",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 7384,
+       "output_tokens": 218,
+       "other_billed_tokens": 128,
+       "latency_seconds": 3.8075144219983486,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0082688",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "17"
+      }
+     ],
+     "routing_overhead_seconds": 3.968998498748988e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-conflict-version-notes",
+     "policy": "fixed_by_task_type",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 1,
+       "output_tokens": 175,
+       "other_billed_tokens": 7550,
+       "latency_seconds": 2.3254377630000818,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0046431",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "B"
+      }
+     ],
+     "routing_overhead_seconds": 3.436001861700788e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-locate-force-plain",
+     "policy": "fixed_by_task_type",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 65,
+       "output_tokens": 68,
+       "other_billed_tokens": 2304,
+       "latency_seconds": 1.8450438150030095,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0005674",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "8"
+      }
+     ],
+     "routing_overhead_seconds": 4.157998773735017e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-structure-state-members",
+     "policy": "fixed_by_task_type",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 1,
+       "output_tokens": 112,
+       "other_billed_tokens": 2349,
+       "latency_seconds": 1.7171288620011183,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0006839",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "4"
+      }
+     ],
+     "routing_overhead_seconds": 3.339999238960445e-06,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-explain-encode-hi",
+     "policy": "fixed_by_task_type",
+     "finished": false,
+     "correct": false,
+     "conclusion": false,
+     "evidence_refs": 0,
+     "calls": [],
+     "routing_overhead_seconds": 0.0,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": "no available profile for the chosen tier"
+    }
+   ],
+   "by_task_type": {
+    "locate": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "structure": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "conflict": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    },
+    "explain": {
+     "tasks": 1,
+     "correct": 0,
+     "finished": 0,
+     "unfinished_reasons": [
+      "no available profile for the chosen tier"
+     ]
+    }
+   },
+   "cost_cny_all_prompt_tokens_at_input_price": "0.0391761",
+   "latency_summary_seconds": {
+    "calls": 5,
+    "median": 2.3254377630000818,
+    "p95": 3.8075144219983486,
+    "max": 3.8075144219983486,
+    "sum": 12.362108452001848
+   },
+   "tiers_called": [
+    "T1",
+    "T3"
+   ],
+   "models_called": [
+    "MiniMax-M3",
+    "MiniMax-M3.1-Flash"
+   ],
+   "calls_total": 5,
+   "calls_with_error": 0
+  },
+  "auto_difficulty_routing": {
+   "policy": "auto_difficulty_routing",
+   "executed_harness": true,
+   "counts_as_project_comparison": true,
+   "live_models": true,
+   "savings_percent": null,
+   "high_tier_answers_are_ground_truth": false,
+   "tasks": 6,
+   "correct_completion_rate": 1.0,
+   "unsupported_conclusion_rate": 0.0,
+   "coverage": 1.0,
+   "unfinished_rate": 0.0,
+   "total_cost": {
+    "status": "known",
+    "amount": "0.05175992"
+   },
+   "input_tokens": 20341,
+   "output_tokens": 2408,
+   "other_billed_tokens": 10439,
+   "cost_per_success": "0.008626653333333333333333333333",
+   "latency_seconds": [
+    2.5364620750005997,
+    3.475893533999624,
+    2.4465290869993623,
+    2.088881518000562,
+    1.0549901940030395,
+    16.308926493999024
+   ],
+   "routing_overhead_seconds": 0.0003555879993655253,
+   "upgrade_rate": 0.0,
+   "upgrade_success_rate": null,
+   "wrong_downgrade_rate": 0.0,
+   "unnecessary_upgrade_rate": 0.0,
+   "cancelled_calls": 0,
+   "rows": [
+    {
+     "task_id": "lua-locate-version-release-num",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 94,
+       "output_tokens": 92,
+       "other_billed_tokens": 7424,
+       "latency_seconds": 2.5364620750005997,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0012044",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "50409"
+      }
+     ],
+     "routing_overhead_seconds": 8.230300227296539e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-structure-debug-members",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 7384,
+       "output_tokens": 157,
+       "other_billed_tokens": 128,
+       "latency_seconds": 3.475893533999624,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0080248",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "17"
+      }
+     ],
+     "routing_overhead_seconds": 6.043499888619408e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-conflict-version-notes",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 7358,
+       "output_tokens": 120,
+       "other_billed_tokens": 193,
+       "latency_seconds": 2.4465290869993623,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.01654086",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "B"
+      }
+     ],
+     "routing_overhead_seconds": 5.6957000197144225e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-locate-force-plain",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 65,
+       "output_tokens": 113,
+       "other_billed_tokens": 2304,
+       "latency_seconds": 2.088881518000562,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0007474",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "8"
+      }
+     ],
+     "routing_overhead_seconds": 4.386999717098661e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-structure-state-members",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 2153,
+       "output_tokens": 21,
+       "other_billed_tokens": 197,
+       "latency_seconds": 1.0549901940030395,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0022567",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "4"
+      }
+     ],
+     "routing_overhead_seconds": 6.0065001889597625e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-explain-encode-hi",
+     "policy": "auto_difficulty_routing",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 3,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 3287,
+       "output_tokens": 1905,
+       "other_billed_tokens": 193,
+       "latency_seconds": 16.308926493999024,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.02298576",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 3,
+       "answer": "aGk="
+      }
+     ],
+     "routing_overhead_seconds": 5.1957998948637396e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    }
+   ],
+   "by_task_type": {
+    "locate": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "structure": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "conflict": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    },
+    "explain": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    }
+   },
+   "cost_cny_all_prompt_tokens_at_input_price": "0.0614561",
+   "latency_summary_seconds": {
+    "calls": 6,
+    "median": 2.491495580999981,
+    "p95": 16.308926493999024,
+    "max": 16.308926493999024,
+    "sum": 27.911682902002212
+   },
+   "tiers_called": [
+    "T1",
+    "T3"
+   ],
+   "models_called": [
+    "MiniMax-M3",
+    "MiniMax-M3.1-Flash"
+   ],
+   "calls_total": 6,
+   "calls_with_error": 0
+  },
+  "auto_routing_plus_context_optimization": {
+   "policy": "auto_routing_plus_context_optimization",
+   "executed_harness": true,
+   "counts_as_project_comparison": true,
+   "live_models": true,
+   "savings_percent": null,
+   "high_tier_answers_are_ground_truth": false,
+   "tasks": 6,
+   "correct_completion_rate": 1.0,
+   "unsupported_conclusion_rate": 0.0,
+   "coverage": 1.0,
+   "unfinished_rate": 0.0,
+   "total_cost": {
+    "status": "known",
+    "amount": "0.01522942"
+   },
+   "input_tokens": 2544,
+   "output_tokens": 1670,
+   "other_billed_tokens": 705,
+   "cost_per_success": "0.002538236666666666666666666667",
+   "latency_seconds": [
+    2.820732259999204,
+    1.8464769480015093,
+    3.7372497859978466,
+    2.1075409990007756,
+    3.0710977070011722,
+    11.053190560000075
+   ],
+   "routing_overhead_seconds": 0.0004795460008608643,
+   "upgrade_rate": 0.0,
+   "upgrade_success_rate": null,
+   "wrong_downgrade_rate": 0.0,
+   "unnecessary_upgrade_rate": 0.0,
+   "cancelled_calls": 0,
+   "rows": [
+    {
+     "task_id": "lua-locate-version-release-num",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 445,
+       "output_tokens": 75,
+       "other_billed_tokens": 0,
+       "latency_seconds": 2.820732259999204,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.000745",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "50409"
+      }
+     ],
+     "routing_overhead_seconds": 9.755700011737645e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-structure-debug-members",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 586,
+       "output_tokens": 172,
+       "other_billed_tokens": 128,
+       "latency_seconds": 1.8464769480015093,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0012868",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "17"
+      }
+     ],
+     "routing_overhead_seconds": 7.34470013412647e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "lua-conflict-version-notes",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 285,
+       "output_tokens": 114,
+       "other_billed_tokens": 193,
+       "latency_seconds": 3.7372497859978466,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.00163716",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "B"
+      }
+     ],
+     "routing_overhead_seconds": 7.805399945937097e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-locate-force-plain",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 2,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 318,
+       "output_tokens": 228,
+       "other_billed_tokens": 128,
+       "latency_seconds": 2.1075409990007756,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0012428",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 2,
+       "answer": "8"
+      }
+     ],
+     "routing_overhead_seconds": 8.250900282291695e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-structure-state-members",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 1,
+     "calls": [
+      {
+       "tier": "T1",
+       "profile_id": "t1-minimax-m3.1-flash",
+       "provider": "minimax",
+       "model": "MiniMax-M3.1-Flash",
+       "input_tokens": 273,
+       "output_tokens": 100,
+       "other_billed_tokens": 128,
+       "latency_seconds": 3.0710977070011722,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.0006858",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 1,
+       "answer": "4"
+      }
+     ],
+     "routing_overhead_seconds": 7.442499918397516e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    },
+    {
+     "task_id": "base64-explain-encode-hi",
+     "policy": "auto_routing_plus_context_optimization",
+     "finished": true,
+     "correct": true,
+     "conclusion": true,
+     "evidence_refs": 3,
+     "calls": [
+      {
+       "tier": "T3",
+       "profile_id": "t3-minimax-m3",
+       "provider": "minimax",
+       "model": "MiniMax-M3",
+       "input_tokens": 637,
+       "output_tokens": 981,
+       "other_billed_tokens": 128,
+       "latency_seconds": 11.053190560000075,
+       "cancelled": false,
+       "error": null,
+       "cost_status": "known",
+       "cost": "0.00963186",
+       "upgrade": false,
+       "oracle_pass": true,
+       "evidence_refs": 3,
+       "answer": "aGk="
+      }
+     ],
+     "routing_overhead_seconds": 7.355399793596007e-05,
+     "wrong_downgrade": false,
+     "unnecessary_upgrade": false,
+     "upgraded": false,
+     "upgrade_succeeded": false,
+     "reason": ""
+    }
+   ],
+   "by_task_type": {
+    "locate": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "structure": {
+     "tasks": 2,
+     "correct": 2,
+     "finished": 2,
+     "unfinished_reasons": []
+    },
+    "conflict": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    },
+    "explain": {
+     "tasks": 1,
+     "correct": 1,
+     "finished": 1,
+     "unfinished_reasons": []
+    }
+   },
+   "cost_cny_all_prompt_tokens_at_input_price": "0.0161143",
+   "latency_summary_seconds": {
+    "calls": 6,
+    "median": 2.945914983500188,
+    "p95": 11.053190560000075,
+    "max": 11.053190560000075,
+    "sum": 24.636288260000583
+   },
+   "tiers_called": [
+    "T1",
+    "T3"
+   ],
+   "models_called": [
+    "MiniMax-M3",
+    "MiniMax-M3.1-Flash"
+   ],
+   "calls_total": 6,
+   "calls_with_error": 0
+  }
+ },
+ "variant_id": "lua-base64-tasks",
+ "labeled_variant": true,
+ "repeats": 1,
+ "task_ids": null,
+ "tasks_sha256": "d683b0f2b8a563a68599cc739ad17cc5eeb140abc70c467fcff6ef12d544be8f",
+ "deadline_minutes": 90.0,
+ "stable_improvement": false
+}

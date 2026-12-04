@@ -1,0 +1,4281 @@
+{
+ "executed": true,
+ "completed": true,
+ "guard_tripped": null,
+ "policy_errors": null,
+ "reduced_subset": true,
+ "tasks_run": 4,
+ "tasks_file": "docs/a18/live/tasks_2026-11-28.json",
+ "spec": "docs/a18/live/SPEC_VARIANTS_2026-12-04.md",
+ "savings_percent": null,
+ "high_tier_answers_are_ground_truth": false,
+ "counts_as_project_comparison": true,
+ "provider": "minimax",
+ "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+ "endpoint_host": "api.minimaxi.com",
+ "models_listed_by_endpoint": [
+  "MiniMax-M4",
+  "MiniMax-M3.1-Flash",
+  "MiniMax-M3",
+  "MiniMax-M2.7",
+  "MiniMax-M2.7-highspeed",
+  "MiniMax-M2.5",
+  "MiniMax-M2.5-highspeed",
+  "MiniMax-M2.1",
+  "MiniMax-M2.1-highspeed",
+  "MiniMax-M2"
+ ],
+ "tier_map": {
+  "T1": "MiniMax-M3.1-Flash",
+  "T3": "MiniMax-M3"
+ },
+ "no_t2_profile": true,
+ "price_source": {
+  "url": "https://platform.minimaxi.com/docs/guides/pricing-paygo",
+  "retrieved_at_utc": "2026-11-28T10:53:38Z",
+  "page_sha256": "c64641b0fade4367567708aab2eaa74915b90986a0cd67efbbb14249b934f64a",
+  "currency": "CNY",
+  "prices": {
+   "MiniMax-M3.1-Flash": {
+    "input_per_million": "1.00",
+    "output_per_million": "4.00",
+    "cache_read_per_million": "0.10"
+   },
+   "MiniMax-M3": {
+    "input_per_million": "2.10",
+    "output_per_million": "8.40",
+    "cache_read_per_million": "0.42"
+   }
+  }
+ },
+ "started_at": {
+  "utc": "2026-12-04T09:10:32Z",
+  "asia_shanghai": "2026-12-04T17:10:32+08:00"
+ },
+ "finished_at": {
+  "utc": "2026-12-04T09:26:05Z",
+  "asia_shanghai": "2026-12-04T17:26:05+08:00"
+ },
+ "wall_seconds": 933.0844368934631,
+ "concurrency": {
+  "policies_in_parallel": 5,
+  "calls_within_policy": "sequential",
+  "repeats_within_policy": "sequential"
+ },
+ "request_settings": {
+  "max_completion_tokens": 6000,
+  "connect_timeout": 10.0,
+  "read_timeout": 150.0,
+  "retries": 3,
+  "backoff_seconds": 2.0
+ },
+ "total_list_price_cost_cny_all_policies": "2.59348264",
+ "spend_cap_cny": "4",
+ "cost_note": "List-price equivalent in CNY from response token counts. The key may be a plan key billed in quota.",
+ "measured_cost_ratio_vs_fixed_high_tier": null,
+ "ratio_note": "Ratio of two measured totals on this run. It is not a savings claim and savings_percent stays null.",
+ "retries_total": 0,
+ "call_log": [
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1482,
+   "request_id": "0761b68a4cac646d807ada371784c15b",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1561,
+   "request_id": "0761b68a7fc5313ee1ebd792d4fdd65a",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 2848,
+   "request_id": "0761b68a2515b5ff398a831c1d1fe2ad",
+   "prompt_tokens_total": 2502,
+   "cached_tokens": 0
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 3381,
+   "request_id": "0761b68af15c4318e46b7708fecd1dcf",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b68a4dd467a57fb08b20ee66a0a3",
+   "prompt_tokens_total": 375,
+   "cached_tokens": 256
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 4092,
+   "request_id": "0761b69b7a13e7f7b0412e98a299039b",
+   "prompt_tokens_total": 2517,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 5682,
+   "request_id": "0761b697af79c524a2791e2afb39ec84",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b6962270acf122a124d70a70b8d0",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b6b9c907171fb03d5446ff881dec",
+   "prompt_tokens_total": 616,
+   "cached_tokens": 193
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b6d7c8c0d14962e712d49fe60f14",
+   "prompt_tokens_total": 2505,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b6b11cee49a24a6538d7befe3320",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6006,
+   "request_id": "0761b705f1f767fa823946edafe6a98b",
+   "prompt_tokens_total": 2506,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b6dd1306534b88e606c892a4c7bc",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b6df65144ea77de0cbd7c50c2dfd",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b70d3e34cadc6d98e442862cfed3",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b73177dbb57be73370c83a854e50",
+   "prompt_tokens_total": 13432,
+   "cached_tokens": 13312
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b6f284fde72cffa7e6680e096dd1",
+   "prompt_tokens_total": 617,
+   "cached_tokens": 512
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5998,
+   "request_id": "0761b73a3f89b3ce9e596ea2325f17d1",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b73c8bba4c31f2c44adcac7cce50",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 942,
+   "request_id": "0761b75df87173e896d0c9496eec5e19",
+   "prompt_tokens_total": 460,
+   "cached_tokens": 459
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 4563,
+   "request_id": "0761b741d924209183ff77653cb7823a",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1342,
+   "request_id": "0761b77271e6ef87e117b4467c2e94d1",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b75754561526e946edc704132e8e",
+   "prompt_tokens_total": 13433,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 4825,
+   "request_id": "0761b773fd7b8a9e96a2a1593a3943a7",
+   "prompt_tokens_total": 375,
+   "cached_tokens": 256
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 5225,
+   "request_id": "0761b76e1c0461ce56d7cfe66e464a30",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 5791,
+   "request_id": "0761b78bdb83bbea7161a71f66f80987",
+   "prompt_tokens_total": 2502,
+   "cached_tokens": 2304
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 2609,
+   "request_id": "0761b7982c84810cb4e4a7a0be24e480",
+   "prompt_tokens_total": 616,
+   "cached_tokens": 615
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b77dff67d6c01e2fc0952d9d8006",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 4392,
+   "request_id": "0761b798ab3c8afa700d1db6f902804e",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b774a6dca33e181266b00824d3b2",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b7ad2eb985b0640c7214d3da3848",
+   "prompt_tokens_total": 2503,
+   "cached_tokens": 193
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b7d14329025e339685f072ea9f09",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b7b1f8d204e20ab5e916feddd34c",
+   "prompt_tokens_total": 617,
+   "cached_tokens": 512
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b7b6324932befea1aaa0b4d214b8",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b7c1b7b597139107fbb6e1d1f0ad",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 3200,
+   "request_id": "0761b7fc446e77e80a18d618ca148263",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b7db493169c3002813e974d36675",
+   "prompt_tokens_total": 2517,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b80855940a6b8d554c2d1a4eaf73",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b811fe70333067d3010ba58454d2",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b8002af492516bebf64b0b5898c6",
+   "prompt_tokens_total": 460,
+   "cached_tokens": 459
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 4623,
+   "request_id": "0761b8334018ccb36c0f116511b5b990",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1068,
+   "request_id": "0761b85a68311f91aa3e22419c309948",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 5176,
+   "request_id": "0761b84216c3051a36296192ba17aa5a",
+   "prompt_tokens_total": 2498,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b828fa92d2c0895a8f75cbcff5b1",
+   "prompt_tokens_total": 2505,
+   "cached_tokens": 128
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b8231a68792d10d992a366521851",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b853075c72e59e9e32b0528073b6",
+   "prompt_tokens_total": 375,
+   "cached_tokens": 256
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1518,
+   "request_id": "0761b87d141aadf7f66fec29fb0eda36",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 3590,
+   "request_id": "0761b86bd3bcca41d0a1c8012bc6d5ca",
+   "prompt_tokens_total": 2500,
+   "cached_tokens": 2496
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b879b5431594e8dfabfe419f16ec",
+   "prompt_tokens_total": 2505,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b869af47ff700908c35802a6efc7",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5997,
+   "request_id": "0761b88134d22babf908c646fb8a03ba",
+   "prompt_tokens_total": 616,
+   "cached_tokens": 615
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1354,
+   "request_id": "0761b8adef6d2275d554d9c8ea9a4667",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b88eb2577411dc0b90bd66ea751a",
+   "prompt_tokens_total": 2501,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6003,
+   "request_id": "0761b8a999b1b5bbbada933bb282ab01",
+   "prompt_tokens_total": 2506,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 950,
+   "request_id": "0761b8d96c7569fa9716aef6b68096c4",
+   "prompt_tokens_total": 13432,
+   "cached_tokens": 13312
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 2739,
+   "request_id": "0761b8e10d08669a4e956a3c8d8aa7dd",
+   "prompt_tokens_total": 2502,
+   "cached_tokens": 2304
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b8b28ba3c31979fb57a58e29b62a",
+   "prompt_tokens_total": 617,
+   "cached_tokens": 512
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5995,
+   "request_id": "0761b8d7a6a29b305d192779bbc83936",
+   "prompt_tokens_total": 13428,
+   "cached_tokens": 13427
+  },
+  {
+   "task_id": "explain-adler-ff-5553",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 3254,
+   "request_id": "0761b8f1d13b3012c490bbfd7af93994",
+   "prompt_tokens_total": 2503,
+   "cached_tokens": 2502
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 5999,
+   "request_id": "0761b8f9f2ee0dedbe898652c40a1fb6",
+   "prompt_tokens_total": 460,
+   "cached_tokens": 459
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b90b81b7225e315f19510f3be963",
+   "prompt_tokens_total": 2517,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-halves",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b965c4ded63ba713fb97bc720e4c",
+   "prompt_tokens_total": 2505,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6000,
+   "request_id": "0761b9c7dfc6de9bf6ee3af651198d21",
+   "prompt_tokens_total": 2505,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-adler-sum1-zero",
+   "model": "MiniMax-M3",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "length",
+   "reasoning_tokens": 6001,
+   "request_id": "0761b9f1744c71efa2c1a534bd32d7c1",
+   "prompt_tokens_total": 2506,
+   "cached_tokens": 2432
+  },
+  {
+   "task_id": "counter-crc-linearity",
+   "model": "MiniMax-M3.1-Flash",
+   "retries": 0,
+   "retry_errors": [],
+   "finish_reason": "stop",
+   "reasoning_tokens": 1660,
+   "request_id": "0761ba21047ebded9b142bdd8f9c78a9",
+   "prompt_tokens_total": 13432,
+   "cached_tokens": 13312
+  }
+ ],
+ "environment": {
+  "python": "3.13.5",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "requests": "2.34.2"
+ },
+ "policies": {
+  "fixed_high_tier": {
+   "repeats": [
+    {
+     "policy": "fixed_high_tier",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.75,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.17772846"
+     },
+     "input_tokens": 2444,
+     "output_tokens": 19623,
+     "other_billed_tokens": 18483,
+     "cost_per_success": "0.17772846",
+     "latency_seconds": [
+      12.166281421999884,
+      73.33748779899906,
+      93.2205562349991,
+      54.255028970997955
+     ],
+     "routing_overhead_seconds": 1.5915997209958732e-05,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 5,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 2370,
+         "output_tokens": 1623,
+         "other_billed_tokens": 128,
+         "latency_seconds": 12.166281421999884,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01866396",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 5,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 1.0318999557057396e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 73.33748779899906,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05145672",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.901000359794125e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 93.2205562349991,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 2.1050000214017928e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 54.255028970997955,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.5909972717054188e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 0,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2087799",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 63.79625838499851,
+      "p95": 93.2205562349991,
+      "max": 93.2205562349991,
+      "sum": 232.979354426996
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_high_tier",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.0,
+     "unsupported_conclusion_rate": 0.75,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.17254734"
+     },
+     "input_tokens": 140,
+     "output_tokens": 19467,
+     "other_billed_tokens": 20787,
+     "cost_per_success": null,
+     "latency_seconds": [
+      10.74585958500029,
+      56.94180588200106,
+      81.85872606600242,
+      43.421756491999986
+     ],
+     "routing_overhead_seconds": 9.227002010447904e-06,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 4,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 66,
+         "output_tokens": 1467,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 10.74585958500029,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01348284",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 4,
+         "answer": "74919C7B"
+        }
+       ],
+       "routing_overhead_seconds": 1.8560021999292076e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 56.94180588200106,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05145672",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.3709984563756734e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 81.85872606600242,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 2.1000014385208488e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 43.421756491999986,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.8999999156221747e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 0,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2074695",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 50.181781187000524,
+      "p95": 81.85872606600242,
+      "max": 81.85872606600242,
+      "sum": 192.96814802500376
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_high_tier",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.25,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.12161814"
+     },
+     "input_tokens": 140,
+     "output_tokens": 13404,
+     "other_billed_tokens": 20787,
+     "cost_per_success": "0.06080907",
+     "latency_seconds": [
+      38.56706794800266,
+      14.81279150499904,
+      68.0075893760004,
+      13.159207392000098
+     ],
+     "routing_overhead_seconds": 9.438001143280417e-06,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 66,
+         "output_tokens": 4775,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 38.56706794800266,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04127004",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 3,
+         "answer": "8E299C83"
+        }
+       ],
+       "routing_overhead_seconds": 2.2940002963878214e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 1150,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 14.81279150499904,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01071672",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 3.35000004270114e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 68.0075893760004,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.677002728683874e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_high_tier",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 1479,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 13.159207392000098,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01806504",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "00,01"
+        }
+       ],
+       "routing_overhead_seconds": 2.1169980755075812e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 2,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1565403",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 26.68992972650085,
+      "p95": 68.0075893760004,
+      "max": 68.0075893760004,
+      "sum": 134.5466562210022
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    }
+   ],
+   "repeat_agreement": {
+    "repeats": 3,
+    "compared": true,
+    "tasks": 4,
+    "agreeing": 1,
+    "disagreeing": 3,
+    "per_task": [
+     {
+      "task_id": "explain-adler-ff-5553",
+      "correct": [
+       true,
+       false,
+       false
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-halves",
+      "correct": [
+       false,
+       false,
+       true
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-sum1-zero",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-crc-linearity",
+      "correct": [
+       false,
+       false,
+       true
+      ],
+      "agree": false
+     }
+    ],
+    "stable_improvement": false,
+    "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim."
+   },
+   "stable_improvement": false,
+   "savings_percent": null
+  },
+  "fixed_economy": {
+   "repeats": [
+    {
+     "policy": "fixed_economy",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.21157270"
+     },
+     "input_tokens": 16159,
+     "output_tokens": 31251,
+     "other_billed_tokens": 20736,
+     "cost_per_success": "0.10578635",
+     "latency_seconds": [
+      17.92598515300051,
+      59.709691293002834,
+      45.781186792999506,
+      44.643330459002755,
+      37.72048270999949,
+      52.3107512739989
+     ],
+     "routing_overhead_seconds": 1.672899816185236e-05,
+     "upgrade_rate": 0.5,
+     "upgrade_success_rate": 0.0,
+     "wrong_downgrade_rate": 0.25,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 5,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 2502,
+         "output_tokens": 2986,
+         "other_billed_tokens": 0,
+         "latency_seconds": 17.92598515300051,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.014446",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 5,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 8.700997568666935e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 4,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 85,
+         "output_tokens": 4265,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 59.709691293002834,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0173882",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 4,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 3.860001015709713e-06,
+       "wrong_downgrade": true,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 73,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 45.781186792999506,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0243162",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 74,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 44.643330459002755,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05157684",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.925000105984509e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 120,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13312,
+         "latency_seconds": 37.72048270999949,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0254512",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 13305,
+         "output_tokens": 6000,
+         "other_billed_tokens": 128,
+         "latency_seconds": 52.3107512739989,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.07839426",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 2.2429994714912027e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2322319",
+     "latency_summary_seconds": {
+      "calls": 6,
+      "median": 45.21225862600113,
+      "p95": 59.709691293002834,
+      "max": 59.709691293002834,
+      "sum": 258.091427682004
+     },
+     "tiers_called": [
+      "T1",
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3",
+      "MiniMax-M3.1-Flash"
+     ],
+     "calls_total": 6,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_economy",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.75,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.24097836"
+     },
+     "input_tokens": 5237,
+     "output_tokens": 37025,
+     "other_billed_tokens": 23233,
+     "cost_per_success": "0.24097836",
+     "latency_seconds": [
+      33.52486843100269,
+      46.12501595299909,
+      76.95509194599799,
+      81.2324015080012,
+      47.314103600001545,
+      48.59367950500018,
+      7.342095465999591
+     ],
+     "routing_overhead_seconds": 1.0059000487672165e-05,
+     "upgrade_rate": 0.75,
+     "upgrade_success_rate": 0.0,
+     "wrong_downgrade_rate": 0.25,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 198,
+         "output_tokens": 5950,
+         "other_billed_tokens": 2304,
+         "latency_seconds": 33.52486843100269,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0242284",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 5,
+         "answer": "8E299C6B"
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 2310,
+         "output_tokens": 6000,
+         "other_billed_tokens": 193,
+         "latency_seconds": 46.12501595299909,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05533206",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 1.7929996829479933e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 85,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 76.95509194599799,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0243282",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 2377,
+         "output_tokens": 6000,
+         "other_billed_tokens": 128,
+         "latency_seconds": 81.2324015080012,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05544546",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 2.3559987312182784e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 73,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 47.314103600001545,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0243162",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 74,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 48.59367950500018,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05157684",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.583001671358943e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 120,
+         "output_tokens": 1075,
+         "other_billed_tokens": 13312,
+         "latency_seconds": 7.342095465999591,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0057512",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 3,
+         "answer": "00,01"
+        }
+       ],
+       "routing_overhead_seconds": 2.3270004021469504e-06,
+       "wrong_downgrade": true,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2640354",
+     "latency_summary_seconds": {
+      "calls": 7,
+      "median": 47.314103600001545,
+      "p95": 81.2324015080012,
+      "max": 81.2324015080012,
+      "sum": 341.0872564090023
+     },
+     "tiers_called": [
+      "T1",
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3",
+      "MiniMax-M3.1-Flash"
+     ],
+     "calls_total": 7,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_economy",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.20196252"
+     },
+     "input_tokens": 624,
+     "output_tokens": 32052,
+     "other_billed_tokens": 27846,
+     "cost_per_success": "0.10098126",
+     "latency_seconds": [
+      16.329051222001,
+      25.82063313099934,
+      90.87355457900048,
+      97.28914694899868,
+      42.66100123999786,
+      47.220985074000055,
+      12.520605492998584
+     ],
+     "routing_overhead_seconds": 1.814100323827006e-05,
+     "upgrade_rate": 0.75,
+     "upgrade_success_rate": 0.3333333333333333,
+     "wrong_downgrade_rate": 0.25,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 198,
+         "output_tokens": 2868,
+         "other_billed_tokens": 2304,
+         "latency_seconds": 16.329051222001,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0119004",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 4,
+         "answer": "9C8B8E29"
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 3415,
+         "other_billed_tokens": 2502,
+         "latency_seconds": 25.82063313099934,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.02973894",
+         "upgrade": true,
+         "oracle_pass": true,
+         "evidence_refs": 3,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 1.7890015442389995e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": true,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 85,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 90.87355457900048,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0243282",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 73,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 97.28914694899868,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05157474",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.1099989428184927e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 73,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 42.66100123999786,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0243162",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        },
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 74,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 47.220985074000055,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05157684",
+         "upgrade": true,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 6.742000550730154e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": true,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_economy",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T1",
+         "profile_id": "t1-minimax-m3.1-flash",
+         "provider": "minimax",
+         "model": "MiniMax-M3.1-Flash",
+         "input_tokens": 120,
+         "output_tokens": 1769,
+         "other_billed_tokens": 13312,
+         "latency_seconds": 12.520605492998584,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0085272",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "00,01"
+        }
+       ],
+       "routing_overhead_seconds": 6.500002200482413e-06,
+       "wrong_downgrade": true,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2327694",
+     "latency_summary_seconds": {
+      "calls": 7,
+      "median": 42.66100123999786,
+      "p95": 97.28914694899868,
+      "max": 97.28914694899868,
+      "sum": 332.714977687996
+     },
+     "tiers_called": [
+      "T1",
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3",
+      "MiniMax-M3.1-Flash"
+     ],
+     "calls_total": 7,
+     "calls_with_error": 0
+    }
+   ],
+   "repeat_agreement": {
+    "repeats": 3,
+    "compared": true,
+    "tasks": 4,
+    "agreeing": 1,
+    "disagreeing": 3,
+    "per_task": [
+     {
+      "task_id": "explain-adler-ff-5553",
+      "correct": [
+       true,
+       false,
+       true
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-halves",
+      "correct": [
+       true,
+       false,
+       false
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-sum1-zero",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-crc-linearity",
+      "correct": [
+       false,
+       true,
+       true
+      ],
+      "agree": false
+     }
+    ],
+    "stable_improvement": false,
+    "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim."
+   },
+   "stable_improvement": false,
+   "savings_percent": null
+  },
+  "fixed_by_task_type": {
+   "repeats": [
+    {
+     "policy": "fixed_by_task_type",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.6666666666666666,
+     "coverage": 0.75,
+     "unfinished_rate": 0.25,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.13782090"
+     },
+     "input_tokens": 74,
+     "output_tokens": 15471,
+     "other_billed_tokens": 18355,
+     "cost_per_success": "0.13782090",
+     "latency_seconds": [
+      39.508788215000095,
+      91.72907906900218,
+      52.43798396800048
+     ],
+     "routing_overhead_seconds": 1.2609001714736223e-05,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_by_task_type",
+       "finished": false,
+       "correct": false,
+       "conclusion": false,
+       "evidence_refs": 0,
+       "calls": [],
+       "routing_overhead_seconds": 0.0,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "no available profile for the chosen tier",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 3471,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 39.508788215000095,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.03021312",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 3.2370007829740644e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 91.72907906900218,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.7390018405858427e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 52.43798396800048,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 5.632999091176316e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 0,
+       "unfinished_reasons": [
+        "no available profile for the chosen tier"
+       ]
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1686573",
+     "latency_summary_seconds": {
+      "calls": 3,
+      "median": 52.43798396800048,
+      "p95": 91.72907906900218,
+      "max": 91.72907906900218,
+      "sum": 183.67585125200276
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 3,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_by_task_type",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.6666666666666666,
+     "coverage": 0.75,
+     "unfinished_rate": 0.25,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.14776650"
+     },
+     "input_tokens": 74,
+     "output_tokens": 16655,
+     "other_billed_tokens": 18355,
+     "cost_per_success": "0.14776650",
+     "latency_seconds": [
+      50.56699774399749,
+      93.40964332699878,
+      42.59883797099974
+     ],
+     "routing_overhead_seconds": 7.590999302919954e-06,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_by_task_type",
+       "finished": false,
+       "correct": false,
+       "conclusion": false,
+       "evidence_refs": 0,
+       "calls": [],
+       "routing_overhead_seconds": 0.0,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "no available profile for the chosen tier",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 1,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 4655,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 50.56699774399749,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04015872",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 1,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 1.6180019883904606e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 93.40964332699878,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.1529998523183167e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 42.59883797099974,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 2.8199974622111768e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 0,
+       "unfinished_reasons": [
+        "no available profile for the chosen tier"
+       ]
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1786029",
+     "latency_summary_seconds": {
+      "calls": 3,
+      "median": 50.56699774399749,
+      "p95": 93.40964332699878,
+      "max": 93.40964332699878,
+      "sum": 186.575479041996
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 3,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "fixed_by_task_type",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.3333333333333333,
+     "coverage": 0.75,
+     "unfinished_rate": 0.25,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.09954210"
+     },
+     "input_tokens": 74,
+     "output_tokens": 10914,
+     "other_billed_tokens": 18355,
+     "cost_per_success": "0.09954210",
+     "latency_seconds": [
+      38.932692374997714,
+      90.95907059599995,
+      15.188577592998627
+     ],
+     "routing_overhead_seconds": 8.504004654241726e-06,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "fixed_by_task_type",
+       "finished": false,
+       "correct": false,
+       "conclusion": false,
+       "evidence_refs": 0,
+       "calls": [],
+       "routing_overhead_seconds": 0.0,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "no available profile for the chosen tier",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 3283,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 38.932692374997714,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.02863392",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 1.3880016922485083e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 90.95907059599995,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 3.392000508029014e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "fixed_by_task_type",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 1631,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 15.188577592998627,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01934184",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 3,
+         "answer": "00,01"
+        }
+       ],
+       "routing_overhead_seconds": 3.7240024539642036e-06,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 0,
+       "unfinished_reasons": [
+        "no available profile for the chosen tier"
+       ]
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1303785",
+     "latency_summary_seconds": {
+      "calls": 3,
+      "median": 38.932692374997714,
+      "p95": 90.95907059599995,
+      "max": 90.95907059599995,
+      "sum": 145.0803405639963
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 3,
+     "calls_with_error": 0
+    }
+   ],
+   "repeat_agreement": {
+    "repeats": 3,
+    "compared": true,
+    "tasks": 4,
+    "agreeing": 2,
+    "disagreeing": 2,
+    "per_task": [
+     {
+      "task_id": "explain-adler-ff-5553",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-adler-halves",
+      "correct": [
+       true,
+       true,
+       false
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-sum1-zero",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-crc-linearity",
+      "correct": [
+       false,
+       false,
+       true
+      ],
+      "agree": false
+     }
+    ],
+    "stable_improvement": false,
+    "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim."
+   },
+   "stable_improvement": false,
+   "savings_percent": null
+  },
+  "auto_difficulty_routing": {
+   "repeats": [
+    {
+     "policy": "auto_difficulty_routing",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.17254566"
+     },
+     "input_tokens": 204,
+     "output_tokens": 19454,
+     "other_billed_tokens": 20723,
+     "cost_per_success": "0.08627283",
+     "latency_seconds": [
+      13.807595502003096,
+      69.45054712599813,
+      93.06439512699944,
+      52.179379712997616
+     ],
+     "routing_overhead_seconds": 0.0002876290018321015,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 66,
+         "output_tokens": 1669,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 13.807595502003096,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.01517964",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 3,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 8.135700045386329e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 68,
+         "output_tokens": 5785,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 69.45054712599813,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04975824",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 4.917900150758214e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 93.06439512699944,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 5.212199903326109e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 52.179379712997616,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00010497100083739497,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2073603",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 60.81496341949787,
+      "p95": 93.06439512699944,
+      "max": 93.06439512699944,
+      "sum": 228.50191746799828
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "auto_difficulty_routing",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.19248894"
+     },
+     "input_tokens": 140,
+     "output_tokens": 21841,
+     "other_billed_tokens": 20787,
+     "cost_per_success": "0.09624447",
+     "latency_seconds": [
+      42.319567362999805,
+      41.22579270499773,
+      79.79681580300166,
+      49.223441546000686
+     ],
+     "routing_overhead_seconds": 0.00020499100355664268,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 3,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 66,
+         "output_tokens": 5372,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 42.319567362999805,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04628484",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 3,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 5.4720003390684724e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 4469,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 41.22579270499773,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.03859632",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 4.818600064027123e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 79.79681580300166,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 5.116600004839711e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 49.223441546000686,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 5.091899947728962e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2274111",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 45.771504454500246,
+      "p95": 79.79681580300166,
+      "max": 79.79681580300166,
+      "sum": 212.56561741699988
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "auto_difficulty_routing",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.5,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.18571854"
+     },
+     "input_tokens": 140,
+     "output_tokens": 21035,
+     "other_billed_tokens": 20787,
+     "cost_per_success": "0.09285927",
+     "latency_seconds": [
+      40.80888161100302,
+      34.865694275998976,
+      73.39867379000134,
+      49.46617234199948
+     ],
+     "routing_overhead_seconds": 0.00022989700300968252,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 4,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 66,
+         "output_tokens": 5354,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 40.80888161100302,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04613364",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 4,
+         "answer": "8E299C8B"
+        }
+       ],
+       "routing_overhead_seconds": 4.5886001316830516e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 4,
+         "output_tokens": 3681,
+         "other_billed_tokens": 2496,
+         "latency_seconds": 34.865694275998976,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.03197712",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 5.2428000344661996e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 69,
+         "output_tokens": 6000,
+         "other_billed_tokens": 2432,
+         "latency_seconds": 73.39867379000134,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05156634",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 6.763800047338009e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_difficulty_routing",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 13427,
+         "latency_seconds": 49.46617234199948,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05604144",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 6.394500087480992e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2206407",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 45.13752697650125,
+      "p95": 73.39867379000134,
+      "max": 73.39867379000134,
+      "sum": 198.5394220190028
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    }
+   ],
+   "repeat_agreement": {
+    "repeats": 3,
+    "compared": true,
+    "tasks": 4,
+    "agreeing": 4,
+    "disagreeing": 0,
+    "per_task": [
+     {
+      "task_id": "explain-adler-ff-5553",
+      "correct": [
+       true,
+       true,
+       true
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-adler-halves",
+      "correct": [
+       true,
+       true,
+       true
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-adler-sum1-zero",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-crc-linearity",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     }
+    ],
+    "stable_improvement": false,
+    "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim."
+   },
+   "stable_improvement": false,
+   "savings_percent": null
+  },
+  "auto_routing_plus_context_optimization": {
+   "repeats": [
+    {
+     "policy": "auto_routing_plus_context_optimization",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.75,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.16185120"
+     },
+     "input_tokens": 648,
+     "output_tokens": 19035,
+     "other_billed_tokens": 1420,
+     "cost_per_success": "0.16185120",
+     "latency_seconds": [
+      47.308780968000065,
+      57.013594151998404,
+      107.85495761800121,
+      21.308116503998463
+     ],
+     "routing_overhead_seconds": 0.0005594439971901011,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 119,
+         "output_tokens": 6000,
+         "other_billed_tokens": 256,
+         "latency_seconds": 47.308780968000065,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05075742",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00011347100007697009,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 423,
+         "output_tokens": 6000,
+         "other_billed_tokens": 193,
+         "latency_seconds": 57.013594151998404,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05136936",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 8.41389992274344e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 105,
+         "output_tokens": 6000,
+         "other_billed_tokens": 512,
+         "latency_seconds": 107.85495761800121,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05083554",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00019552999947336502,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 1035,
+         "other_billed_tokens": 459,
+         "latency_seconds": 21.308116503998463,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.00888888",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "00,01"
+        }
+       ],
+       "routing_overhead_seconds": 0.00016630399841233157,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 1
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 1,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1642368",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 52.161187559999235,
+      "p95": 107.85495761800121,
+      "max": 107.85495761800121,
+      "sum": 233.48544924199814
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "auto_routing_plus_context_optimization",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.25,
+     "unsupported_conclusion_rate": 0.5,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.16649304"
+     },
+     "input_tokens": 226,
+     "output_tokens": 19672,
+     "other_billed_tokens": 1842,
+     "cost_per_success": "0.16649304",
+     "latency_seconds": [
+      36.628505278000375,
+      25.42926412000088,
+      79.27956404499855,
+      83.23524837900186
+     ],
+     "routing_overhead_seconds": 0.00047029400229803286,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": true,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 119,
+         "output_tokens": 4976,
+         "other_billed_tokens": 256,
+         "latency_seconds": 36.628505278000375,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.04215582",
+         "upgrade": false,
+         "oracle_pass": true,
+         "evidence_refs": 2,
+         "answer": "8e299c8b"
+        }
+       ],
+       "routing_overhead_seconds": 0.00010042600115411915,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 2,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 2696,
+         "other_billed_tokens": 615,
+         "latency_seconds": 25.42926412000088,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0229068",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 2,
+         "answer": "ffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+       ],
+       "routing_overhead_seconds": 0.00011498700041556731,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 105,
+         "output_tokens": 6000,
+         "other_billed_tokens": 512,
+         "latency_seconds": 79.27956404499855,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05083554",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00010015500083682127,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 459,
+         "latency_seconds": 83.23524837900186,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05059488",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00015472599989152513,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 2
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 1,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 0,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.1695876",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 57.95403466149946,
+      "p95": 83.23524837900186,
+      "max": 83.23524837900186,
+      "sum": 224.57258182200167
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    },
+    {
+     "policy": "auto_routing_plus_context_optimization",
+     "executed_harness": true,
+     "counts_as_project_comparison": true,
+     "live_models": true,
+     "savings_percent": null,
+     "high_tier_answers_are_ground_truth": false,
+     "tasks": 4,
+     "correct_completion_rate": 0.0,
+     "unsupported_conclusion_rate": 1.0,
+     "coverage": 1.0,
+     "unfinished_rate": 0.0,
+     "total_cost": {
+      "status": "known",
+      "amount": "0.20284824"
+     },
+     "input_tokens": 226,
+     "output_tokens": 24000,
+     "other_billed_tokens": 1842,
+     "cost_per_success": null,
+     "latency_seconds": [
+      45.473976671000855,
+      49.559343464999984,
+      71.05868757200005,
+      78.22605035299785
+     ],
+     "routing_overhead_seconds": 0.0005295160008245148,
+     "upgrade_rate": 0.0,
+     "upgrade_success_rate": null,
+     "wrong_downgrade_rate": 0.0,
+     "unnecessary_upgrade_rate": 0.0,
+     "cancelled_calls": 0,
+     "rows": [
+      {
+       "task_id": "explain-adler-ff-5553",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 119,
+         "output_tokens": 6000,
+         "other_billed_tokens": 256,
+         "latency_seconds": 45.473976671000855,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05075742",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 7.919700146885589e-05,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-halves",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 615,
+         "latency_seconds": 49.559343464999984,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.0506604",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00012024699753965251,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-adler-sum1-zero",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 105,
+         "output_tokens": 6000,
+         "other_billed_tokens": 512,
+         "latency_seconds": 71.05868757200005,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05083554",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00013880900223739445,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      },
+      {
+       "task_id": "counter-crc-linearity",
+       "policy": "auto_routing_plus_context_optimization",
+       "finished": true,
+       "correct": false,
+       "conclusion": true,
+       "evidence_refs": 0,
+       "calls": [
+        {
+         "tier": "T3",
+         "profile_id": "t3-minimax-m3",
+         "provider": "minimax",
+         "model": "MiniMax-M3",
+         "input_tokens": 1,
+         "output_tokens": 6000,
+         "other_billed_tokens": 459,
+         "latency_seconds": 78.22605035299785,
+         "cancelled": false,
+         "error": null,
+         "cost_status": "known",
+         "cost": "0.05059488",
+         "upgrade": false,
+         "oracle_pass": false,
+         "evidence_refs": 0,
+         "answer": ""
+        }
+       ],
+       "routing_overhead_seconds": 0.00019126299957861193,
+       "wrong_downgrade": false,
+       "unnecessary_upgrade": false,
+       "upgraded": false,
+       "upgrade_succeeded": false,
+       "reason": "",
+       "repeat_index": 3
+      }
+     ],
+     "by_task_type": {
+      "explain": {
+       "tasks": 1,
+       "correct": 0,
+       "finished": 1,
+       "unfinished_reasons": []
+      },
+      "counterexample": {
+       "tasks": 3,
+       "correct": 0,
+       "finished": 3,
+       "unfinished_reasons": []
+      }
+     },
+     "cost_cny_all_prompt_tokens_at_input_price": "0.2059428",
+     "latency_summary_seconds": {
+      "calls": 4,
+      "median": 60.30901551850002,
+      "p95": 78.22605035299785,
+      "max": 78.22605035299785,
+      "sum": 244.31805806099874
+     },
+     "tiers_called": [
+      "T3"
+     ],
+     "models_called": [
+      "MiniMax-M3"
+     ],
+     "calls_total": 4,
+     "calls_with_error": 0
+    }
+   ],
+   "repeat_agreement": {
+    "repeats": 3,
+    "compared": true,
+    "tasks": 4,
+    "agreeing": 2,
+    "disagreeing": 2,
+    "per_task": [
+     {
+      "task_id": "explain-adler-ff-5553",
+      "correct": [
+       false,
+       true,
+       false
+      ],
+      "agree": false
+     },
+     {
+      "task_id": "counter-adler-halves",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-adler-sum1-zero",
+      "correct": [
+       false,
+       false,
+       false
+      ],
+      "agree": true
+     },
+     {
+      "task_id": "counter-crc-linearity",
+      "correct": [
+       true,
+       false,
+       false
+      ],
+      "agree": false
+     }
+    ],
+    "stable_improvement": false,
+    "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim."
+   },
+   "stable_improvement": false,
+   "savings_percent": null
+  }
+ },
+ "variant_id": "repeats-length-subset",
+ "labeled_variant": true,
+ "repeats": 3,
+ "task_ids": [
+  "explain-adler-ff-5553",
+  "counter-adler-halves",
+  "counter-adler-sum1-zero",
+  "counter-crc-linearity"
+ ],
+ "tasks_sha256": "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7",
+ "deadline_minutes": 90.0,
+ "stable_improvement": false,
+ "measured_cost_ratio_vs_fixed_high_tier_by_repeat": [
+  {
+   "fixed_high_tier": "1",
+   "fixed_economy": "1.190426676740461263210180294",
+   "fixed_by_task_type": "0.7754576841548055950071249140",
+   "auto_difficulty_routing": "0.9708386602798448824684577810",
+   "auto_routing_plus_context_optimization": "0.9106656300290904450530882899"
+  },
+  {
+   "fixed_high_tier": "1",
+   "fixed_economy": "1.396592726378743363995063616",
+   "fixed_by_task_type": "0.8563823701947535093847288518",
+   "auto_difficulty_routing": "1.115571761349667865062422869",
+   "auto_routing_plus_context_optimization": "0.9649122379979894213379354327"
+  },
+  {
+   "fixed_high_tier": "1",
+   "fixed_economy": "1.660628258251606215980609472",
+   "fixed_by_task_type": "0.8184806970407539533165036071",
+   "auto_difficulty_routing": "1.527062821385033515559438748",
+   "auto_routing_plus_context_optimization": "1.667911053400422009414056160"
+  }
+ ]
+}
