@@ -2,13 +2,13 @@
 
 The API key is read only from the environment variable named by --key-env.
 It is never printed or written. Output is a partial record if a guard trips.
+--dry-run resolves a variant and exits without a model request.
 
 usage: MINIMAX_API_KEY=... python3 tools/run_live_routing.py OUTPUT.json
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import platform
@@ -23,18 +23,21 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-import requests  # noqa: E402
-
 from raee_reverse.live_routing import (  # noqa: E402
     ChatTransport,
     SpendGuard,
+    dry_run_summary,
+    file_sha256,
     load_live_profiles,
     load_tasks,
     redact,
+    repeat_agreement,
+    resolve_plan,
+    seal_record_text,
+    select_tasks,
 )
 from raee_reverse.routing_compare import POLICIES, measured_cost_ratio, run_policy  # noqa: E402
 
-TASKS = REPO / "docs" / "a18" / "live" / "tasks_2026-11-28.json"
 PROFILES = REPO / "config" / "live" / "minimax_cn_profiles.json"
 PRICES = REPO / "config" / "live" / "minimax_cn_prices.json"
 
@@ -93,31 +96,64 @@ def _extras(report: dict, prices: dict, tasks: dict) -> dict:
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("output")
-    parser.add_argument("--key-env", default="MINIMAX_API_KEY")
-    parser.add_argument("--spend-cap-cny", default="20")
-    parser.add_argument("--deadline-minutes", type=float, default=90.0)
-    parser.add_argument("--limit-tasks", type=int, default=0, help="reduced subset; recorded in the output")
-    args = parser.parse_args()
-    key = os.environ.get(args.key_env, "")
+def _slim(report: dict, prices: dict, tasks: dict) -> dict:
+    extra = _extras(report, prices, tasks)
+    slim = {k: v for k, v in report.items() if k != "rows"}
+    slim["rows"] = [
+        {**row, "calls": [{k: v for k, v in call.items()} for call in row["calls"]]} for row in report["rows"]
+    ]
+    slim.update(extra)
+    return slim
+
+
+def _prepare(argv: list[str]):
+    plan = resolve_plan(argv, REPO)
+    try:
+        task_list = select_tasks(load_tasks(plan.tasks_file), plan.task_ids, plan.limit_tasks)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    return plan, task_list
+
+
+def main(argv: list[str] | None = None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    plan, task_list = _prepare(argv)
+    if plan.dry_run:
+        summary = dry_run_summary(plan, task_list, file_sha256(plan.tasks_file))
+        text = json.dumps(summary, indent=1, ensure_ascii=False)
+        key = os.environ.get(plan.key_env, "")
+        if key and key in text:
+            raise SystemExit("refusing to write: key present")
+        print(text)
+        return 0
+
+    key = os.environ.get(plan.key_env, "")
     if not key:
-        raise SystemExit(f"environment variable {args.key_env} is not set")
+        raise SystemExit(f"environment variable {plan.key_env} is not set")
+    try:
+        import requests
+    except ImportError as exc:
+        raise SystemExit("requests is required for a live run") from exc
     secrets = [key]
 
     profiles = load_live_profiles(PROFILES, PRICES)
     prices = json.loads(PRICES.read_text(encoding="utf-8"))
     endpoint = json.loads(PROFILES.read_text(encoding="utf-8"))["endpoint"]
-    task_list = load_tasks(TASKS)
-    if args.limit_tasks:
-        task_list = task_list[: args.limit_tasks]
+    if endpoint != plan.endpoint:
+        raise SystemExit("profile endpoint does not match the frozen endpoint")
     tasks = {t["task_id"]: t for t in task_list}
 
     started = time.time()
-    guard = SpendGuard(Decimal(args.spend_cap_cny), started + args.deadline_minutes * 60)
+    guard = SpendGuard(Decimal(plan.spend_cap_cny), started + plan.deadline_minutes * 60)
     session = requests.Session()
-    transport = ChatTransport(endpoint=endpoint, api_key=key, session=session, guard=guard)
+    transport = ChatTransport(
+        endpoint=endpoint,
+        api_key=key,
+        session=session,
+        guard=guard,
+        max_completion_tokens=plan.max_completion_tokens,
+    )
 
     models_listing = None
     try:
@@ -135,7 +171,14 @@ def main() -> int:
 
     def work(policy: str) -> None:
         try:
-            reports[policy] = run_policy(policy, [dict(t) for t in task_list], profiles, transport)
+            runs = []
+            for index in range(plan.repeats):
+                report = run_policy(policy, [dict(t) for t in task_list], profiles, transport)
+                if plan.repeats > 1:
+                    for row in report["rows"]:
+                        row["repeat_index"] = index + 1
+                runs.append(report)
+            reports[policy] = runs
         except Exception as exc:  # recorded, not hidden
             errors[policy] = redact(f"{type(exc).__name__}: {exc}", secrets)
 
@@ -145,36 +188,58 @@ def main() -> int:
 
     policies_out = {}
     for policy in POLICIES:
-        report = reports.get(policy)
-        if report is None:
+        runs = reports.get(policy)
+        if not runs:
             policies_out[policy] = {"executed": False, "error": errors.get(policy)}
             continue
-        extra = _extras(report, prices, tasks)
-        slim = {k: v for k, v in report.items() if k != "rows"}
-        slim["rows"] = [
-            {**row, "calls": [{k: v for k, v in call.items()} for call in row["calls"]]} for row in report["rows"]
-        ]
-        slim.update(extra)
-        policies_out[policy] = slim
+        if plan.repeats == 1:
+            policies_out[policy] = _slim(runs[0], prices, tasks)
+            continue
+        policies_out[policy] = {
+            "repeats": [_slim(run, prices, tasks) for run in runs],
+            "repeat_agreement": repeat_agreement(runs),
+            "stable_improvement": False,
+            "savings_percent": None,
+        }
 
-    base = reports.get("fixed_high_tier")
     ratios = {}
-    for policy in POLICIES:
-        if base and policy in reports:
-            ratios[policy] = measured_cost_ratio(reports[policy], base)
+    ratio_by_repeat = None
+    if plan.repeats == 1:
+        base_runs = reports.get("fixed_high_tier") or []
+        base = base_runs[0] if base_runs else None
+        for policy in POLICIES:
+            runs = reports.get(policy)
+            if base and runs:
+                ratios[policy] = measured_cost_ratio(runs[0], base)
+    else:
+        ratios = None
+        ratio_by_repeat = []
+        base_runs = reports.get("fixed_high_tier") or []
+        for index in range(plan.repeats):
+            base = base_runs[index] if index < len(base_runs) else None
+            one = {}
+            for policy in POLICIES:
+                runs = reports.get(policy) or []
+                if base and index < len(runs):
+                    one[policy] = measured_cost_ratio(runs[index], base)
+            ratio_by_repeat.append(one)
     spent = guard.spent
     record = {
         "executed": True,
         "completed": not guard.tripped and not errors,
         "guard_tripped": guard.tripped,
         "policy_errors": errors or None,
-        "reduced_subset": bool(args.limit_tasks),
+        "reduced_subset": bool(plan.limit_tasks) or plan.task_ids is not None,
         "tasks_run": len(task_list),
-        "tasks_file": "docs/a18/live/tasks_2026-11-28.json",
-        "spec": "docs/a18/live/SPEC.md",
+        "tasks_file": plan.tasks_file_rel,
+        "spec": plan.spec,
         "savings_percent": None,
         "high_tier_answers_are_ground_truth": False,
-        "counts_as_project_comparison": all(r.get("counts_as_project_comparison") for r in reports.values()) and bool(reports),
+        "counts_as_project_comparison": all(
+            run.get("counts_as_project_comparison")
+            for runs in reports.values()
+            for run in runs
+        ) and bool(reports),
         "provider": "minimax",
         "endpoint": endpoint,
         "endpoint_host": "api.minimaxi.com",
@@ -200,7 +265,7 @@ def main() -> int:
             "backoff_seconds": transport.backoff,
         },
         "total_list_price_cost_cny_all_policies": format(spent, "f"),
-        "spend_cap_cny": args.spend_cap_cny,
+        "spend_cap_cny": plan.spend_cap_cny,
         "cost_note": "List-price equivalent in CNY from response token counts. The key may be a plan key billed in quota.",
         "measured_cost_ratio_vs_fixed_high_tier": ratios,
         "ratio_note": "Ratio of two measured totals on this run. It is not a savings claim and savings_percent stays null.",
@@ -209,19 +274,47 @@ def main() -> int:
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "requests": requests.__version__},
         "policies": policies_out,
     }
-    text = json.dumps(record, indent=1, ensure_ascii=False, default=str)
-    text = redact(text, secrets)
-    if key in text:
-        raise SystemExit("refusing to write: key present")
-    out = Path(args.output)
+    if not plan.closed_default:
+        record["variant_id"] = plan.variant_id
+        record["labeled_variant"] = plan.variant_id is not None
+        record["repeats"] = plan.repeats
+        record["task_ids"] = list(plan.task_ids) if plan.task_ids else None
+        record["tasks_sha256"] = file_sha256(plan.tasks_file)
+        record["deadline_minutes"] = plan.deadline_minutes
+        record["stable_improvement"] = False
+        record["concurrency"] = {
+            "policies_in_parallel": len(POLICIES),
+            "calls_within_policy": "sequential",
+            "repeats_within_policy": "sequential" if plan.repeats > 1 else "not_repeated",
+        }
+        if ratio_by_repeat is not None:
+            record["measured_cost_ratio_vs_fixed_high_tier_by_repeat"] = ratio_by_repeat
+    try:
+        text = seal_record_text(record, secrets)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    out = Path(plan.output)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps({
+    out.write_text(text, encoding="utf-8", newline="\n")
+    brief = {}
+    for policy, value in policies_out.items():
+        if "repeats" in value and "correct_completion_rate" not in value:
+            brief[policy] = {"correct": [item.get("correct_completion_rate") for item in value["repeats"]]}
+        else:
+            brief[policy] = {
+                "correct": value.get("correct_completion_rate"),
+                "cost": (value.get("total_cost") or {}).get("amount"),
+            }
+    summary = {
         "completed": record["completed"],
         "guard_tripped": guard.tripped,
         "total_cost_cny": record["total_list_price_cost_cny_all_policies"],
-        "policies": {p: {"correct": v.get("correct_completion_rate"), "cost": (v.get("total_cost") or {}).get("amount")} for p, v in policies_out.items()},
-    }, indent=1))
+        "policies": brief,
+    }
+    if not plan.closed_default:
+        summary["savings_percent"] = None
+        summary["stable_improvement"] = False
+    print(json.dumps(summary, indent=1))
     return 0
 
 
