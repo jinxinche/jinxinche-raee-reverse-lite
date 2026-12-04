@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "raee-reverse-lite"
 version = "0.1.0"
-description = "Role-aware evidence ledger for lightweight reverse engineering. This release is the Phase 1 foundation, not the full pipeline."
+description = "Local evidence ledger for a small reverse-engineering workflow. This release is 0.1.0 Alpha, the Phase 1 foundation, not the full pipeline."
 readme = "README.md"
 requires-python = ">=3.11,<3.16"
 license = "MIT"
 authors = [{name = "RAEE Reverse Lite contributors"}]
-keywords = ["evidence", "reverse-engineering", "raee", "cli"]
+keywords = ["evidence", "reverse-engineering", "raee", "cli", "python", "zlib"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
