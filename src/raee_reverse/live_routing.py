@@ -7,6 +7,8 @@ module for a record goes through ``redact``. Missing usage stays unknown.
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import re
 import threading
@@ -104,6 +106,14 @@ def make_oracle(spec: dict[str, Any]) -> Callable[[str], bool]:
             return zlib.crc32(x) != (zlib.crc32(a) ^ zlib.crc32(b))
 
         return check
+
+    if kind == "text":
+        want = str(spec["value"])
+
+        def check_text(answer: str) -> bool:
+            return answer.strip() == want
+
+        return check_text
 
     raise ValueError(f"unknown oracle kind {kind}")
 
@@ -317,3 +327,373 @@ class ChatTransport:
             "cached_tokens": other,
         })
         return result
+
+
+# ---------------------------------------------------------------- variants
+# Frozen follow-ups. The closed 2026-11-28 files are not inputs to be rewritten.
+CLOSED_TASKS_REL = "docs/a18/live/tasks_2026-11-28.json"
+CLOSED_SPEC_REL = "docs/a18/live/SPEC.md"
+CLOSED_TASKS_SHA256 = "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7"
+VARIANT_CATALOG_REL = "docs/a18/live/variants_2026-12-04.json"
+VARIANT_SPEC_REL = "docs/a18/live/SPEC_VARIANTS_2026-12-04.md"
+LIVE_ENDPOINT = "https://api.minimaxi.com/v1/chat/completions"
+LIVE_TIER_MAP = {"T1": "MiniMax-M3.1-Flash", "T3": "MiniMax-M3"}
+LARGER_CAP_TOKENS = 16000
+DOCUMENTED_RECOMMENDED_TOKENS = 131072
+DOCUMENTED_MAXIMUM_TOKENS = 524288
+OUTPUT_CAP_SOURCE_URL = "https://platform.minimaxi.com/docs/api-reference/text/api/openapi-chat-openai.json"
+OUTPUT_CAP_SOURCE_SHA256 = "12ab0a22c032883da608b3d37aa8bfb0665e888d44946c884bdfac0badb216c5"
+LENGTH_SUBSET = (
+    "explain-adler-ff-5553",
+    "counter-adler-halves",
+    "counter-adler-sum1-zero",
+    "counter-crc-linearity",
+)
+VARIANT_IDS = ("larger-cap-zlib", "repeats-length-subset", "lua-base64-tasks")
+PER_VARIANT_SPEND = {
+    "larger-cap-zlib": Decimal("12"),
+    "repeats-length-subset": Decimal("4"),
+    "lua-base64-tasks": Decimal("4"),
+}
+CLOSED_FILE_SHA256 = {
+    "docs/a18/live/SPEC.md": "40f222b729f487dd1b1432a86d66cf93484bf3e46cae61306660a4cd6af9411e",
+    "docs/a18/live/tasks_2026-11-28.json": CLOSED_TASKS_SHA256,
+    "docs/a18/live/ROUTING_LIVE_2026-11-28.md": "f98d4f2fa37e64d584759a6760079fbdac0db00117372e4f762c237104c53b1b",
+    "docs/a18/live/routing_live_minimax_cn_2026-11-28.json": "93520f90834d8070c7beb564373b78397851224c19c6c8b34e2e2d2c6cad4b96",
+    "src/raee_reverse/path_guard.py": "ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64",
+}
+FROZEN_POLICIES = (
+    "fixed_high_tier",
+    "fixed_economy",
+    "fixed_by_task_type",
+    "auto_difficulty_routing",
+    "auto_routing_plus_context_optimization",
+)
+MEASUREMENT_FLAGS = (
+    "--max-completion-tokens",
+    "--tasks",
+    "--repeats",
+    "--task-ids",
+    "--spend-cap-cny",
+    "--deadline-minutes",
+    "--limit-tasks",
+)
+
+
+class RunPlan:
+    """Resolved settings for one invocation. A labeled variant ignores extra flags."""
+
+    def __init__(
+        self,
+        *,
+        variant_id: str | None,
+        tasks_file: Path,
+        tasks_file_rel: str,
+        task_ids: tuple[str, ...] | None,
+        repeats: int,
+        max_completion_tokens: int,
+        spend_cap_cny: str,
+        deadline_minutes: float,
+        limit_tasks: int,
+        spec: str | None,
+        endpoint: str,
+        tier_map: dict[str, str],
+        output: str,
+        key_env: str,
+        dry_run: bool,
+        closed_default: bool,
+    ) -> None:
+        self.variant_id = variant_id
+        self.tasks_file = tasks_file
+        self.tasks_file_rel = tasks_file_rel
+        self.task_ids = task_ids
+        self.repeats = repeats
+        self.max_completion_tokens = max_completion_tokens
+        self.spend_cap_cny = spend_cap_cny
+        self.deadline_minutes = deadline_minutes
+        self.limit_tasks = limit_tasks
+        self.spec = spec
+        self.endpoint = endpoint
+        self.tier_map = tier_map
+        self.output = output
+        self.key_env = key_env
+        self.dry_run = dry_run
+        self.closed_default = closed_default
+
+
+def file_sha256(path: str | Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def parse_live_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run one live five-policy comparison. The key is read only from the environment.")
+    parser.add_argument("output")
+    parser.add_argument("--key-env", default="MINIMAX_API_KEY")
+    parser.add_argument("--spend-cap-cny", default="20")
+    parser.add_argument("--deadline-minutes", type=float, default=90.0)
+    parser.add_argument("--limit-tasks", type=int, default=0, help="reduced subset; recorded in the output")
+    parser.add_argument("--max-completion-tokens", type=int, default=None, help="default 6000, the closed run")
+    parser.add_argument("--tasks", default=None, help="task JSON path; default is the closed zlib set")
+    parser.add_argument("--repeats", type=int, default=None, help="default 1")
+    parser.add_argument("--task-ids", default=None, help="comma-separated ids in task-file order")
+    parser.add_argument("--variant", default=None, help="labeled variant id; refuses measurement overrides")
+    parser.add_argument("--dry-run", action="store_true", help="print the resolved plan and exit; no model request")
+    return parser.parse_args(argv)
+
+
+def _flags_present(argv: list[str]) -> list[str]:
+    found = []
+    for flag in MEASUREMENT_FLAGS:
+        for arg in argv:
+            if arg == flag or arg.startswith(flag + "="):
+                found.append(flag)
+                break
+    return found
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def load_variant_catalog(path: str | Path, repo: str | Path) -> dict[str, Any]:
+    """Load the frozen catalog and refuse it if it disagrees with the committed rules."""
+    catalog_path = Path(path)
+    repo_path = Path(repo)
+    data = json.loads(catalog_path.read_text(encoding="utf-8"))
+    _require(data.get("spec") == VARIANT_SPEC_REL, "variant catalog spec path")
+    _require(data.get("endpoint") == LIVE_ENDPOINT, "variant catalog endpoint")
+    _require(data.get("tier_map") == LIVE_TIER_MAP, "variant catalog tier map")
+    _require(data.get("no_t2") is True, "variant catalog must keep no T2")
+    _require(data.get("savings_percent") is None, "variant catalog savings_percent must be null")
+    _require(data.get("stable_improvement") is False, "variant catalog must not set stable_improvement")
+    _require(Decimal(str(data.get("combined_spend_cap_cny"))) == Decimal("20"), "combined spend cap")
+    _require(data.get("wall_clock_minutes_per_variant") == 90, "wall-clock cap")
+    closed = data.get("closed_files_sha256")
+    _require(closed == CLOSED_FILE_SHA256, "closed file hash map")
+    for rel, digest in CLOSED_FILE_SHA256.items():
+        _require(file_sha256(repo_path / rel) == digest, f"closed file changed: {rel}")
+    cap_source = data.get("output_cap_source") or {}
+    _require(cap_source.get("url") == OUTPUT_CAP_SOURCE_URL, "output cap source url")
+    _require(cap_source.get("sha256") == OUTPUT_CAP_SOURCE_SHA256, "output cap source sha256")
+    _require(cap_source.get("recommended") == DOCUMENTED_RECOMMENDED_TOKENS, "documented recommended cap")
+    _require(cap_source.get("maximum") == DOCUMENTED_MAXIMUM_TOKENS, "documented maximum cap")
+    _require(cap_source.get("chosen") == LARGER_CAP_TOKENS, "chosen cap")
+    variants = data.get("variants")
+    _require(isinstance(variants, list) and len(variants) == 3, "three variants")
+    by_id = {}
+    spend = Decimal(0)
+    for variant in variants:
+        ident = variant.get("id")
+        _require(ident in PER_VARIANT_SPEND and ident not in by_id, f"variant id {ident}")
+        by_id[ident] = variant
+        _require(variant.get("savings_percent") is None, f"{ident} savings_percent")
+        _require(variant.get("stable_improvement") is False, f"{ident} stable_improvement")
+        _require(tuple(variant.get("policies") or ()) == FROZEN_POLICIES, f"{ident} policies")
+        _require(Decimal(str(variant.get("spend_cap_cny"))) == PER_VARIANT_SPEND[ident], f"{ident} spend")
+        _require(variant.get("deadline_minutes") == 90, f"{ident} deadline")
+        _require(variant.get("runnable") is True, f"{ident} runnable")
+        spend += Decimal(str(variant["spend_cap_cny"]))
+        task_path = repo_path / variant["tasks_file"]
+        _require(task_path.is_file(), f"{ident} tasks file missing")
+        digest = file_sha256(task_path)
+        _require(digest == variant.get("tasks_sha256"), f"{ident} tasks sha256")
+    _require(tuple(by_id) == VARIANT_IDS, "variant order")
+    _require(spend == Decimal("20"), "per-variant caps must sum to 20")
+    larger = by_id["larger-cap-zlib"]
+    _require(larger["tasks_file"] == CLOSED_TASKS_REL, "larger-cap tasks file")
+    _require(larger["tasks_sha256"] == CLOSED_TASKS_SHA256, "larger-cap must reuse the closed digest")
+    _require(larger["task_ids"] is None, "larger-cap uses every task")
+    _require(larger["repeats"] == 1, "larger-cap is one run")
+    _require(larger["max_completion_tokens"] == LARGER_CAP_TOKENS, "larger-cap tokens")
+    repeats = by_id["repeats-length-subset"]
+    _require(repeats["tasks_file"] == CLOSED_TASKS_REL, "repeat tasks file")
+    _require(repeats["tasks_sha256"] == CLOSED_TASKS_SHA256, "repeat tasks digest")
+    _require(tuple(repeats["task_ids"]) == LENGTH_SUBSET, "repeat subset")
+    _require(repeats["repeats"] == 3, "repeat count")
+    _require(repeats["max_completion_tokens"] == 6000, "repeats keep the closed cap")
+    lua = by_id["lua-base64-tasks"]
+    _require(lua["tasks_file"] == "docs/a18/live/tasks_lua_base64_2026-12-04.json", "lua tasks file")
+    _require(lua["task_ids"] is None, "lua variant uses its whole file")
+    _require(lua["repeats"] == 1, "lua variant is one run")
+    _require(lua["max_completion_tokens"] == 6000, "lua variant keeps the closed cap")
+    _require("5.5" not in lua["tasks_file"], "lua 5.5 must not be substituted")
+    return data
+
+
+def select_tasks(tasks: list[dict[str, Any]], task_ids: tuple[str, ...] | None, limit: int) -> list[dict[str, Any]]:
+    """Keep task-file order. An unknown id is an error, not a silent drop."""
+    chosen = list(tasks)
+    if task_ids:
+        if len(task_ids) != len(set(task_ids)):
+            raise ValueError("duplicate task ids")
+        known = {task["task_id"] for task in tasks}
+        missing = [task_id for task_id in task_ids if task_id not in known]
+        if missing:
+            raise ValueError("unknown task ids: " + ", ".join(missing))
+        wanted = set(task_ids)
+        chosen = [task for task in tasks if task["task_id"] in wanted]
+        if [task["task_id"] for task in chosen] != list(task_ids):
+            raise ValueError("task ids are not in task-file order: " + ", ".join(task_ids))
+    if limit:
+        if limit < 0:
+            raise ValueError("limit-tasks must be >= 0")
+        chosen = chosen[:limit]
+    if not chosen:
+        raise ValueError("no tasks selected")
+    return chosen
+
+
+def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> RunPlan:
+    if args.variant:
+        present = _flags_present(argv)
+        if present:
+            raise ValueError("frozen variant does not take measurement overrides: " + ", ".join(present))
+        catalog = load_variant_catalog(repo / VARIANT_CATALOG_REL, repo)
+        match = [item for item in catalog["variants"] if item["id"] == args.variant]
+        if len(match) != 1:
+            known = ", ".join(item["id"] for item in catalog["variants"])
+            raise ValueError(f"unknown variant {args.variant}; known: {known}")
+        variant = match[0]
+        task_ids = tuple(variant["task_ids"]) if variant["task_ids"] else None
+        return RunPlan(
+            variant_id=variant["id"],
+            tasks_file=repo / variant["tasks_file"],
+            tasks_file_rel=variant["tasks_file"],
+            task_ids=task_ids,
+            repeats=int(variant["repeats"]),
+            max_completion_tokens=int(variant["max_completion_tokens"]),
+            spend_cap_cny=str(variant["spend_cap_cny"]),
+            deadline_minutes=float(variant["deadline_minutes"]),
+            limit_tasks=0,
+            spec=VARIANT_SPEC_REL,
+            endpoint=LIVE_ENDPOINT,
+            tier_map=dict(LIVE_TIER_MAP),
+            output=args.output,
+            key_env=args.key_env,
+            dry_run=bool(args.dry_run),
+            closed_default=False,
+        )
+    if args.max_completion_tokens is not None and args.max_completion_tokens < 1:
+        raise ValueError("max_completion_tokens must be >= 1")
+    if args.repeats is not None and args.repeats < 1:
+        raise ValueError("repeats must be >= 1")
+    if args.limit_tasks < 0:
+        raise ValueError("limit-tasks must be >= 0")
+    tokens = 6000 if args.max_completion_tokens is None else int(args.max_completion_tokens)
+    repeats = 1 if args.repeats is None else int(args.repeats)
+    tasks_rel = CLOSED_TASKS_REL if args.tasks is None else str(args.tasks)
+    task_ids = None
+    if args.task_ids:
+        task_ids = tuple(part.strip() for part in str(args.task_ids).split(",") if part.strip())
+        if not task_ids:
+            raise ValueError("task-ids was empty")
+    tasks_path = Path(tasks_rel)
+    if not tasks_path.is_absolute():
+        tasks_path = repo / tasks_rel
+    closed = (
+        tokens == 6000
+        and repeats == 1
+        and task_ids is None
+        and args.limit_tasks == 0
+        and str(args.spend_cap_cny) == "20"
+        and float(args.deadline_minutes) == 90.0
+        and tasks_rel == CLOSED_TASKS_REL
+    )
+    return RunPlan(
+        variant_id=None,
+        tasks_file=tasks_path,
+        tasks_file_rel=tasks_rel,
+        task_ids=task_ids,
+        repeats=repeats,
+        max_completion_tokens=tokens,
+        spend_cap_cny=str(args.spend_cap_cny),
+        deadline_minutes=float(args.deadline_minutes),
+        limit_tasks=int(args.limit_tasks),
+        spec=CLOSED_SPEC_REL if closed else None,
+        endpoint=LIVE_ENDPOINT,
+        tier_map=dict(LIVE_TIER_MAP),
+        output=args.output,
+        key_env=args.key_env,
+        dry_run=bool(args.dry_run),
+        closed_default=closed,
+    )
+
+
+def resolve_plan(argv: list[str], repo: Path) -> RunPlan:
+    try:
+        return plan_from_args(parse_live_args(argv), argv, repo)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+
+
+def repeat_agreement(runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Whether `correct` matches across the pre-declared repeats.
+
+    This is a description of agreement. It does not set stable_improvement.
+    """
+    if len(runs) < 2:
+        return {
+            "repeats": len(runs),
+            "compared": False,
+            "stable_improvement": False,
+            "note": "Fewer than two repeats. stable_improvement stays false.",
+        }
+    by_task: dict[str, list[bool]] = {}
+    for run in runs:
+        for row in run["rows"]:
+            by_task.setdefault(row["task_id"], []).append(bool(row["correct"]))
+    per_task = []
+    for task_id, flags in by_task.items():
+        per_task.append({
+            "task_id": task_id,
+            "correct": flags,
+            "agree": len(flags) == len(runs) and len(set(flags)) == 1,
+        })
+    return {
+        "repeats": len(runs),
+        "compared": True,
+        "tasks": len(per_task),
+        "agreeing": sum(1 for item in per_task if item["agree"]),
+        "disagreeing": sum(1 for item in per_task if not item["agree"]),
+        "per_task": per_task,
+        "stable_improvement": False,
+        "note": "Agreement of the correct bit across the pre-declared repeats. It is not an improvement and it is not a savings claim.",
+    }
+
+
+def dry_run_summary(plan: RunPlan, tasks: list[dict[str, Any]], tasks_sha256: str) -> dict[str, Any]:
+    return {
+        "dry_run": True,
+        "executed": False,
+        "model_calls": 0,
+        "variant_id": plan.variant_id,
+        "labeled_variant": plan.variant_id is not None,
+        "tasks_file": plan.tasks_file_rel,
+        "tasks_sha256": tasks_sha256,
+        "tasks_selected": len(tasks),
+        "task_ids": [task["task_id"] for task in tasks],
+        "repeats": plan.repeats,
+        "max_completion_tokens": plan.max_completion_tokens,
+        "spend_cap_cny": plan.spend_cap_cny,
+        "deadline_minutes": plan.deadline_minutes,
+        "endpoint": plan.endpoint,
+        "tier_map": plan.tier_map,
+        "no_t2_profile": True,
+        "savings_percent": None,
+        "stable_improvement": False,
+        "spec": plan.spec,
+        "closed_default": plan.closed_default,
+    }
+
+
+def seal_record_text(record: dict[str, Any], secrets: list[str]) -> str:
+    """Serialize a record and refuse to return it if a secret survives redaction."""
+    text = json.dumps(record, indent=1, ensure_ascii=False, default=str)
+    text = redact(text, secrets)
+    for secret in secrets:
+        if secret and secret in text:
+            raise ValueError("refusing to write: key present")
+    if not text.endswith("\n"):
+        text += "\n"
+    return text

@@ -1,0 +1,98 @@
+{
+ "spec": "docs/a18/live/SPEC_VARIANTS_2026-12-04.md",
+ "endpoint": "https://api.minimaxi.com/v1/chat/completions",
+ "tier_map": {
+  "T1": "MiniMax-M3.1-Flash",
+  "T3": "MiniMax-M3"
+ },
+ "no_t2": true,
+ "savings_percent": null,
+ "stable_improvement": false,
+ "combined_spend_cap_cny": "20",
+ "wall_clock_minutes_per_variant": 90,
+ "run_one_at_a_time": true,
+ "output_cap_source": {
+  "url": "https://platform.minimaxi.com/docs/api-reference/text/api/openapi-chat-openai.json",
+  "human_page": "https://platform.minimaxi.com/docs/api-reference/text-chat-openai",
+  "retrieved_at_utc": "2026-12-04T07:41:15Z",
+  "sha256": "12ab0a22c032883da608b3d37aa8bfb0665e888d44946c884bdfac0badb216c5",
+  "recommended": 131072,
+  "maximum": 524288,
+  "chosen": 16000,
+  "models": ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+ },
+ "closed_files_sha256": {
+  "docs/a18/live/SPEC.md": "40f222b729f487dd1b1432a86d66cf93484bf3e46cae61306660a4cd6af9411e",
+  "docs/a18/live/tasks_2026-11-28.json": "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7",
+  "docs/a18/live/ROUTING_LIVE_2026-11-28.md": "f98d4f2fa37e64d584759a6760079fbdac0db00117372e4f762c237104c53b1b",
+  "docs/a18/live/routing_live_minimax_cn_2026-11-28.json": "93520f90834d8070c7beb564373b78397851224c19c6c8b34e2e2d2c6cad4b96",
+  "src/raee_reverse/path_guard.py": "ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64"
+ },
+ "variants": [
+  {
+   "id": "larger-cap-zlib",
+   "tasks_file": "docs/a18/live/tasks_2026-11-28.json",
+   "tasks_sha256": "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7",
+   "task_ids": null,
+   "repeats": 1,
+   "max_completion_tokens": 16000,
+   "spend_cap_cny": "12",
+   "deadline_minutes": 90,
+   "runnable": true,
+   "savings_percent": null,
+   "stable_improvement": false,
+   "policies": [
+    "fixed_high_tier",
+    "fixed_economy",
+    "fixed_by_task_type",
+    "auto_difficulty_routing",
+    "auto_routing_plus_context_optimization"
+   ]
+  },
+  {
+   "id": "repeats-length-subset",
+   "tasks_file": "docs/a18/live/tasks_2026-11-28.json",
+   "tasks_sha256": "abf67c5ae9fbe764495bc447744d7cfd3382fcae0287594028bc528a0dd9fed7",
+   "task_ids": [
+    "explain-adler-ff-5553",
+    "counter-adler-halves",
+    "counter-adler-sum1-zero",
+    "counter-crc-linearity"
+   ],
+   "repeats": 3,
+   "max_completion_tokens": 6000,
+   "spend_cap_cny": "4",
+   "deadline_minutes": 90,
+   "runnable": true,
+   "savings_percent": null,
+   "stable_improvement": false,
+   "policies": [
+    "fixed_high_tier",
+    "fixed_economy",
+    "fixed_by_task_type",
+    "auto_difficulty_routing",
+    "auto_routing_plus_context_optimization"
+   ]
+  },
+  {
+   "id": "lua-base64-tasks",
+   "tasks_file": "docs/a18/live/tasks_lua_base64_2026-12-04.json",
+   "tasks_sha256": "d683b0f2b8a563a68599cc739ad17cc5eeb140abc70c467fcff6ef12d544be8f",
+   "task_ids": null,
+   "repeats": 1,
+   "max_completion_tokens": 6000,
+   "spend_cap_cny": "4",
+   "deadline_minutes": 90,
+   "runnable": true,
+   "savings_percent": null,
+   "stable_improvement": false,
+   "policies": [
+    "fixed_high_tier",
+    "fixed_economy",
+    "fixed_by_task_type",
+    "auto_difficulty_routing",
+    "auto_routing_plus_context_optimization"
+   ]
+  }
+ ]
+}
