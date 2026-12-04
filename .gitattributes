@@ -53,6 +53,7 @@ docs/evidence/network_isolation.json text eol=lf
 docs/evidence/radare2_607_main.json text eol=lf
 docs/evidence/engine_parity_zlib.json text eol=lf
 docs/evidence/engine_parity_rizin.json text eol=lf
+src/raee_reverse/path_guard.py text eol=lf
 docs/optional/RIZIN_PARITY.md text eol=lf
 docs/evidence/compiler_gzip_bytes.json text eol=lf
 docs/optional/CHECKS.md text eol=lf

@@ -128,7 +128,8 @@ def test_closed_radare2_parity_bytes_stay_a_miss():
 
 
 def test_path_guard_bytes_stay_sealed():
-    assert hashlib.sha256(GUARD.read_bytes()).hexdigest() == GUARD_SHA
+    # .gitattributes keeps this file LF. Hash the LF bytes so a CRLF checkout is not a rewrite.
+    assert hashlib.sha256(_logical(GUARD.read_bytes())).hexdigest() == GUARD_SHA
 
 
 def test_rizin_result_and_checks_quote_this_run():

@@ -25,6 +25,8 @@ Ubuntu 24.04.5 on this host (`Linux 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 
 
 On this slice, after that measurement, `python3 -m pip install ".[dev]"` and `python3 -m pytest -q --tb=line` : 168 passed in 14.42s. `python3 tools/check_collection_floor.py` printed `collection floor matches 168 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.
 
+Hosted CI for `a4070dc4a57598cdfcb8b0b5d12cf6523b080a5f` failed on Windows. Ubuntu and macOS passed. `windows-latest / py3.11` and `windows-latest / py3.15` failed `tests/test_engine_parity_rizin.py::test_path_guard_bytes_stay_sealed` because checkout rewrote `src/raee_reverse/path_guard.py` to CRLF. The working-tree SHA-256 was `d33d4802af06777044e463b173f655a529feaa21e7fd0343a9096e56f7837347`. The LF hash stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`. The test was not deleted and the sealed file was not edited. `.gitattributes` now asks Git to keep that file as LF, and the test hashes the LF bytes. `docs/ci/a4070dc.md`.
+
 ## Versions
 
 - Tool: `raee-reverse-lite` 0.1.0.
