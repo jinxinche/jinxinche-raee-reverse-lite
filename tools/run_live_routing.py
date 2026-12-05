@@ -153,6 +153,9 @@ def main(argv: list[str] | None = None) -> int:
         session=session,
         guard=guard,
         max_completion_tokens=plan.max_completion_tokens,
+        connect_timeout=plan.connect_timeout,
+        read_timeout=plan.read_timeout,
+        retries=plan.retries,
     )
 
     models_listing = None
@@ -173,7 +176,13 @@ def main(argv: list[str] | None = None) -> int:
         try:
             runs = []
             for index in range(plan.repeats):
-                report = run_policy(policy, [dict(t) for t in task_list], profiles, transport)
+                report = run_policy(
+                    policy,
+                    [dict(t) for t in task_list],
+                    profiles,
+                    transport,
+                    missing_tier_fallback=plan.missing_tier_fallback,
+                )
                 if plan.repeats > 1:
                     for row in report["rows"]:
                         row["repeat_index"] = index + 1
@@ -274,6 +283,15 @@ def main(argv: list[str] | None = None) -> int:
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "requests": requests.__version__},
         "policies": policies_out,
     }
+    if transport.failed_attempts:
+        record["failed_attempts"] = transport.failed_attempts
+        record["failed_attempt_note"] = (
+            "Each entry is one request that did not return choices. "
+            "cost_status is unknown because no usage was recorded. "
+            "These attempts are not included in the list-price total."
+        )
+    if plan.missing_tier_fallback:
+        record["missing_tier_fallback"] = plan.missing_tier_fallback
     if not plan.closed_default:
         record["variant_id"] = plan.variant_id
         record["labeled_variant"] = plan.variant_id is not None
