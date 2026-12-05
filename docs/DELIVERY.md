@@ -180,3 +180,13 @@ On this slice, `python3 -m pip install -e ".[dev]"` and `python3 -m pytest -q --
 **Unverified.** Whether the larger-cap timed-out requests were billed, and whether list-price CNY equals actual billing if the key is a plan or quota key. The 1.95610878 CNY figure is list-price from usage on completed responses only.
 
 On this slice, `python3 -m pytest -q --tb=line` : 184 passed in 9.93s. `python3 tools/check_collection_floor.py` printed `collection floor matches 184 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.
+
+## Update 2026-12-05: harness follow-up, not executed
+
+**Implemented.** The live runner can take `--connect-timeout`, `--read-timeout` (a number of seconds, or `scale`), `--retries`, and `--missing-tier-fallback`. `scale` multiplies the closed 150 second read timeout by `max_completion_tokens / 6000` (16000 tokens is 400 seconds). Those flags are off on the closed 6000-token path and on the three frozen variants. `--variant` still refuses them. A request that never returns choices is recorded as a failed attempt with `error_class`, `elapsed_seconds`, and `cost_status` `unknown`. It is not added to the list-price total. `missing_tier_fallback` is opt-in. With it unset, `fixed_by_task_type` still leaves `explain` tasks unfinished because there is no T2. With it set, the row records `tier_fallback`. `savings_percent` stays null. `stable_improvement` stays false.
+
+**Not executed.** No model request was sent. The 2026-11-28 files, `docs/a18/live/run_2026-12-04/`, `docs/a18/live/ROUTING_LIVE_VARIANTS_2026-12-04.md`, and the frozen variant catalog and spec were not edited. A later live re-run that uses the new timeout or fallback options needs a new frozen goal. This change does not freeze one.
+
+**Not changed.** A `finish_reason` of `length` is still scored by the oracle the same way as `stop` when the response has choices. The call log already stores `finish_reason`. Policy rows do not gain that field on successful calls. `retries_total` still sums retries on calls that returned choices. Fully failed calls are the separate `failed_attempts` list.
+
+On this slice, `python3 -m pytest -q --tb=line` : 188 passed in 9.96s. `python3 tools/check_collection_floor.py` printed `collection floor matches 188 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.

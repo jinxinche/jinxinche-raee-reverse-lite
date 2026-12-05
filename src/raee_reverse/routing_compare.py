@@ -150,6 +150,7 @@ def _invoke(task: dict[str, Any], profile: dict[str, Any], transport: Any, promp
             "latency_seconds": time.perf_counter() - started,
             "cancelled": False,
             "error": f"{type(exc).__name__}: {exc}",
+            "failed_attempts": list(getattr(exc, "failed_attempts", []) or []),
         }
     if not isinstance(result, dict):
         result = {"text": "", "error": "transport returned a non-dict"}
@@ -160,7 +161,7 @@ def _invoke(task: dict[str, Any], profile: dict[str, Any], transport: Any, promp
     oracle = task.get("oracle")
     passed = bool(oracle(answer)) if callable(oracle) and not result.get("error") else False
     cost = _call_cost(result, profile)
-    return {
+    call = {
         "tier": profile.get("tier"),
         "profile_id": profile.get("id"),
         "provider": profile.get("provider"),
@@ -178,22 +179,45 @@ def _invoke(task: dict[str, Any], profile: dict[str, Any], transport: Any, promp
         "evidence_refs": len(refs),
         "answer": answer,
     }
+    if result.get("failed_attempts"):
+        call["failed_attempts"] = result["failed_attempts"]
+        call["cost_status"] = "unknown"
+        call["cost"] = None
+    return call
 
 
-def run_policy(policy: str, tasks: list[dict[str, Any]], profiles: list[dict[str, Any]], transport: Any) -> dict[str, Any]:
+def run_policy(
+    policy: str,
+    tasks: list[dict[str, Any]],
+    profiles: list[dict[str, Any]],
+    transport: Any,
+    *,
+    missing_tier_fallback: str | None = None,
+) -> dict[str, Any]:
+    """Run one policy. ``missing_tier_fallback`` is off unless the caller opts in.
+
+    The default leaves a missing tier unfinished. That is the closed behavior:
+    explain tasks stay unfinished while no T2 profile exists.
+    """
     if policy not in POLICIES:
         raise ValueError(policy)
+    if missing_tier_fallback is not None and missing_tier_fallback not in TIER_ORDER:
+        raise ValueError(f"unknown fallback tier {missing_tier_fallback}")
     rows = []
     for task in tasks:
         overhead_started = time.perf_counter()
         prompt = str(task.get("prompt") or task.get("statement") or "")
         profile: dict[str, Any] | None
+        requested_tier = ""
         if policy == "fixed_high_tier":
+            requested_tier = "T3"
             profile = _select(profiles, "T3")
         elif policy == "fixed_economy":
+            requested_tier = "T1"
             profile = _select(profiles, "T1")
         elif policy == "fixed_by_task_type":
-            profile = _select(profiles, TYPE_TIER.get(str(task.get("task_type")), ""))
+            requested_tier = TYPE_TIER.get(str(task.get("task_type")), "")
+            profile = _select(profiles, requested_tier)
         else:
             plan = route(task, profiles)
             if policy == "auto_routing_plus_context_optimization":
@@ -210,9 +234,21 @@ def run_policy(policy: str, tasks: list[dict[str, Any]], profiles: list[dict[str
                 rows.append(row)
                 continue
             profile = next((item for item in profiles if item.get("id") == plan.get("profile_id")), None)
+            requested_tier = str(plan.get("tier") or "")
         overhead = time.perf_counter() - overhead_started
+        used_fallback = False
+        if profile is None and missing_tier_fallback:
+            profile = _select(profiles, missing_tier_fallback)
+            used_fallback = profile is not None
         if profile is None:
-            rows.append(_blank_task(task, policy, "no available profile for the chosen tier"))
+            if missing_tier_fallback:
+                reason = (
+                    f"no available profile for the chosen tier {requested_tier}; "
+                    f"fallback {missing_tier_fallback} is also unavailable"
+                )
+            else:
+                reason = "no available profile for the chosen tier"
+            rows.append(_blank_task(task, policy, reason))
             continue
         first = _invoke(task, profile, transport, prompt, upgrade=False)
         calls = [first]
@@ -253,8 +289,7 @@ def run_policy(policy: str, tasks: list[dict[str, Any]], profiles: list[dict[str
         t3_available = _select(profiles, "T3") is not None
         answered = not bool(final.get("error")) and not bool(final.get("cancelled"))
         wrong = bool(hard and t3_available and answered and calls[-1].get("tier") != "T3")
-        rows.append(
-            {
+        row = {
                 "task_id": task.get("task_id"),
                 "policy": policy,
                 "finished": answered,
@@ -268,8 +303,10 @@ def run_policy(policy: str, tasks: list[dict[str, Any]], profiles: list[dict[str
                 "upgraded": upgraded,
                 "upgrade_succeeded": upgrade_succeeded,
                 "reason": "",
-            }
-        )
+        }
+        if used_fallback:
+            row["tier_fallback"] = {"requested_tier": requested_tier, "used_tier": profile.get("tier")}
+        rows.append(row)
     return summarize(policy, rows, live=bool(getattr(transport, "live", False)))
 
 

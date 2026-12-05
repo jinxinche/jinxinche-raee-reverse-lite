@@ -206,6 +206,32 @@ class SpendGuard:
             return self.tripped
 
 
+DEFAULT_CONNECT_TIMEOUT = 10.0
+DEFAULT_READ_TIMEOUT = 150.0
+DEFAULT_RETRIES = 3
+CLOSED_OUTPUT_TOKENS = 6000
+FALLBACK_TIERS = ("T1", "T2", "T3")
+
+
+class TransportFailure(RuntimeError):
+    """A call that never returned choices. ``failed_attempts`` are not billed here."""
+
+    def __init__(self, message: str, failed_attempts: list[dict[str, Any]]) -> None:
+        super().__init__(message)
+        self.failed_attempts = failed_attempts
+
+
+def scaled_read_timeout(max_completion_tokens: int) -> float:
+    """Scale the closed 150s read timeout by the output cap over 6000.
+
+    16000 tokens is 400 seconds. This is not applied unless a run asks for
+    ``scale``. A labeled re-run that uses it needs a new frozen goal.
+    """
+    if max_completion_tokens < 1:
+        raise ValueError("max_completion_tokens must be >= 1")
+    return DEFAULT_READ_TIMEOUT * max_completion_tokens / CLOSED_OUTPUT_TOKENS
+
+
 class ChatTransport:
     """OpenAI-style /chat/completions over HTTPS with per-request timeout and bounded retry."""
 
@@ -235,20 +261,43 @@ class ChatTransport:
         self.backoff = backoff
         self.sleep = sleep
         self.log: list[dict[str, Any]] = []
+        self.failed_attempts: list[dict[str, Any]] = []
         self._log_lock = threading.Lock()
 
     def _record(self, entry: dict[str, Any]) -> None:
         with self._log_lock:
             self.log.append(entry)
 
+    def _note_failure(self, profile: dict[str, Any], task_id: str | None, error_class: str, elapsed: float, records: list[dict[str, Any]]) -> None:
+        entry = {
+            "task_id": task_id,
+            "model": profile.get("model"),
+            "attempt": len(records) + 1,
+            "error_class": error_class,
+            "elapsed_seconds": elapsed,
+            "cost_status": "unknown",
+            "input_tokens": None,
+            "output_tokens": None,
+            "other_billed_tokens": None,
+        }
+        records.append(entry)
+        with self._log_lock:
+            self.failed_attempts.append(entry)
+
+    def _give_up(self, message: str, records: list[dict[str, Any]]) -> None:
+        raise TransportFailure(message, list(records))
+
     def call(self, *, profile: dict[str, Any], prompt: str, task_id: str | None) -> dict[str, Any]:
         started = time.perf_counter()
         attempts: list[str] = []
+        records: list[dict[str, Any]] = []
         for attempt in range(self.retries + 1):
             tripped = self.guard.check()
             if tripped:
-                raise RuntimeError(f"aborted before request: {tripped}")
+                self._give_up(f"aborted before request: {tripped}", records)
             error = None
+            error_class = "unknown"
+            attempt_started = time.perf_counter()
             try:
                 response = self.session.post(
                     self.endpoint,
@@ -261,8 +310,10 @@ class ChatTransport:
                     timeout=self.timeout,
                 )
             except Exception as exc:  # timeouts and connection errors
-                error = f"{type(exc).__name__}"
+                error_class = type(exc).__name__
+                error = error_class
                 response = None
+            elapsed = time.perf_counter() - attempt_started
             if response is not None:
                 if response.status_code == 200:
                     try:
@@ -272,16 +323,20 @@ class ChatTransport:
                     if isinstance(body, dict) and body.get("choices"):
                         return self._finish(profile, body, started, attempts, task_id)
                     base = (body or {}).get("base_resp") if isinstance(body, dict) else None
+                    error_class = "HTTP 200 without choices"
                     error = f"HTTP 200 without choices (base_resp={json.dumps(base)[:200]})"
                 else:
+                    error_class = f"HTTP {response.status_code}"
                     error = f"HTTP {response.status_code}: {redact(response.text[:200], [self._key])}"
                     if response.status_code in (400, 401, 403, 404):
                         attempts.append(error)
-                        raise RuntimeError("; ".join(attempts))
+                        self._note_failure(profile, task_id, error_class, elapsed, records)
+                        self._give_up("; ".join(attempts), records)
+            self._note_failure(profile, task_id, error_class, elapsed, records)
             attempts.append(redact(error, [self._key]))
             if attempt < self.retries:
                 self.sleep(self.backoff * (2**attempt))
-        raise RuntimeError("; ".join(attempts))
+        self._give_up("; ".join(attempts), records)
 
     def _finish(self, profile: dict[str, Any], body: dict[str, Any], started: float, attempts: list[str], task_id: str | None) -> dict[str, Any]:
         choice = body["choices"][0]
@@ -377,7 +432,12 @@ MEASUREMENT_FLAGS = (
     "--spend-cap-cny",
     "--deadline-minutes",
     "--limit-tasks",
+    "--connect-timeout",
+    "--read-timeout",
+    "--retries",
+    "--missing-tier-fallback",
 )
+FROZEN_VARIANT_LOCK = ("connect_timeout", "read_timeout", "retries", "missing_tier_fallback")
 
 
 class RunPlan:
@@ -402,6 +462,11 @@ class RunPlan:
         key_env: str,
         dry_run: bool,
         closed_default: bool,
+        connect_timeout: float = DEFAULT_CONNECT_TIMEOUT,
+        read_timeout: float = DEFAULT_READ_TIMEOUT,
+        read_timeout_mode: str = "default",
+        retries: int = DEFAULT_RETRIES,
+        missing_tier_fallback: str | None = None,
     ) -> None:
         self.variant_id = variant_id
         self.tasks_file = tasks_file
@@ -419,6 +484,11 @@ class RunPlan:
         self.key_env = key_env
         self.dry_run = dry_run
         self.closed_default = closed_default
+        self.connect_timeout = connect_timeout
+        self.read_timeout = read_timeout
+        self.read_timeout_mode = read_timeout_mode
+        self.retries = retries
+        self.missing_tier_fallback = missing_tier_fallback
 
 
 def file_sha256(path: str | Path) -> str:
@@ -438,6 +508,10 @@ def parse_live_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--task-ids", default=None, help="comma-separated ids in task-file order")
     parser.add_argument("--variant", default=None, help="labeled variant id; refuses measurement overrides")
     parser.add_argument("--dry-run", action="store_true", help="print the resolved plan and exit; no model request")
+    parser.add_argument("--connect-timeout", default=None, type=float, help="default 10 seconds")
+    parser.add_argument("--read-timeout", default=None, help="seconds, or 'scale' to grow the 150s default with the output cap")
+    parser.add_argument("--retries", default=None, type=int, help="default 3 retries after the first attempt")
+    parser.add_argument("--missing-tier-fallback", default=None, help="opt-in tier used when the chosen tier has no profile")
     return parser.parse_args(argv)
 
 
@@ -493,6 +567,8 @@ def load_variant_catalog(path: str | Path, repo: str | Path) -> dict[str, Any]:
         _require(Decimal(str(variant.get("spend_cap_cny"))) == PER_VARIANT_SPEND[ident], f"{ident} spend")
         _require(variant.get("deadline_minutes") == 90, f"{ident} deadline")
         _require(variant.get("runnable") is True, f"{ident} runnable")
+        for locked in FROZEN_VARIANT_LOCK:
+            _require(locked not in variant, f"{ident} must not set {locked}; a new live run needs a new frozen goal")
         spend += Decimal(str(variant["spend_cap_cny"]))
         task_path = repo_path / variant["tasks_file"]
         _require(task_path.is_file(), f"{ident} tasks file missing")
@@ -544,6 +620,36 @@ def select_tasks(tasks: list[dict[str, Any]], task_ids: tuple[str, ...] | None, 
     return chosen
 
 
+def _request_timing(args: argparse.Namespace, tokens: int) -> tuple[float, float, str, int, str | None]:
+    if args.connect_timeout is None:
+        connect = DEFAULT_CONNECT_TIMEOUT
+    else:
+        connect = float(args.connect_timeout)
+        if connect <= 0:
+            raise ValueError("connect timeout must be positive")
+    if args.read_timeout is None:
+        read = DEFAULT_READ_TIMEOUT
+        mode = "default"
+    elif str(args.read_timeout).strip().lower() == "scale":
+        read = scaled_read_timeout(tokens)
+        mode = "scale"
+    else:
+        read = float(args.read_timeout)
+        mode = "explicit"
+        if read <= 0:
+            raise ValueError("read timeout must be positive")
+    if args.retries is None:
+        retries = DEFAULT_RETRIES
+    else:
+        retries = int(args.retries)
+        if retries < 0:
+            raise ValueError("retries must be >= 0")
+    fallback = None if args.missing_tier_fallback is None else str(args.missing_tier_fallback).strip()
+    if fallback is not None and fallback not in FALLBACK_TIERS:
+        raise ValueError("missing-tier-fallback must be one of " + ", ".join(FALLBACK_TIERS))
+    return connect, read, mode, retries, fallback
+
+
 def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> RunPlan:
     if args.variant:
         present = _flags_present(argv)
@@ -573,6 +679,11 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
             key_env=args.key_env,
             dry_run=bool(args.dry_run),
             closed_default=False,
+            connect_timeout=DEFAULT_CONNECT_TIMEOUT,
+            read_timeout=DEFAULT_READ_TIMEOUT,
+            read_timeout_mode="default",
+            retries=DEFAULT_RETRIES,
+            missing_tier_fallback=None,
         )
     if args.max_completion_tokens is not None and args.max_completion_tokens < 1:
         raise ValueError("max_completion_tokens must be >= 1")
@@ -591,6 +702,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
     tasks_path = Path(tasks_rel)
     if not tasks_path.is_absolute():
         tasks_path = repo / tasks_rel
+    connect, read, read_mode, retries, fallback = _request_timing(args, tokens)
     closed = (
         tokens == 6000
         and repeats == 1
@@ -599,6 +711,11 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         and str(args.spend_cap_cny) == "20"
         and float(args.deadline_minutes) == 90.0
         and tasks_rel == CLOSED_TASKS_REL
+        and connect == DEFAULT_CONNECT_TIMEOUT
+        and read == DEFAULT_READ_TIMEOUT
+        and read_mode == "default"
+        and retries == DEFAULT_RETRIES
+        and fallback is None
     )
     return RunPlan(
         variant_id=None,
@@ -617,6 +734,11 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         key_env=args.key_env,
         dry_run=bool(args.dry_run),
         closed_default=closed,
+        connect_timeout=connect,
+        read_timeout=read,
+        read_timeout_mode=read_mode,
+        retries=retries,
+        missing_tier_fallback=fallback,
     )
 
 
@@ -663,7 +785,7 @@ def repeat_agreement(runs: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def dry_run_summary(plan: RunPlan, tasks: list[dict[str, Any]], tasks_sha256: str) -> dict[str, Any]:
-    return {
+    summary = {
         "dry_run": True,
         "executed": False,
         "model_calls": 0,
@@ -685,6 +807,16 @@ def dry_run_summary(plan: RunPlan, tasks: list[dict[str, Any]], tasks_sha256: st
         "spec": plan.spec,
         "closed_default": plan.closed_default,
     }
+    if plan.connect_timeout != DEFAULT_CONNECT_TIMEOUT:
+        summary["connect_timeout"] = plan.connect_timeout
+    if plan.read_timeout_mode != "default" or plan.read_timeout != DEFAULT_READ_TIMEOUT:
+        summary["read_timeout"] = plan.read_timeout
+        summary["read_timeout_mode"] = plan.read_timeout_mode
+    if plan.retries != DEFAULT_RETRIES:
+        summary["retries"] = plan.retries
+    if plan.missing_tier_fallback:
+        summary["missing_tier_fallback"] = plan.missing_tier_fallback
+    return summary
 
 
 def seal_record_text(record: dict[str, Any], secrets: list[str]) -> str:
