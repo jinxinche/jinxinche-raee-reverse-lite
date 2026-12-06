@@ -436,8 +436,9 @@ MEASUREMENT_FLAGS = (
     "--read-timeout",
     "--retries",
     "--missing-tier-fallback",
+    "--length-as-unfinished",
 )
-FROZEN_VARIANT_LOCK = ("connect_timeout", "read_timeout", "retries", "missing_tier_fallback")
+FROZEN_VARIANT_LOCK = ("connect_timeout", "read_timeout", "retries", "missing_tier_fallback", "length_as_unfinished")
 
 
 class RunPlan:
@@ -467,6 +468,7 @@ class RunPlan:
         read_timeout_mode: str = "default",
         retries: int = DEFAULT_RETRIES,
         missing_tier_fallback: str | None = None,
+        length_as_unfinished: bool = False,
     ) -> None:
         self.variant_id = variant_id
         self.tasks_file = tasks_file
@@ -489,6 +491,7 @@ class RunPlan:
         self.read_timeout_mode = read_timeout_mode
         self.retries = retries
         self.missing_tier_fallback = missing_tier_fallback
+        self.length_as_unfinished = length_as_unfinished
 
 
 def file_sha256(path: str | Path) -> str:
@@ -512,6 +515,7 @@ def parse_live_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--read-timeout", default=None, help="seconds, or 'scale' to grow the 150s default with the output cap")
     parser.add_argument("--retries", default=None, type=int, help="default 3 retries after the first attempt")
     parser.add_argument("--missing-tier-fallback", default=None, help="opt-in tier used when the chosen tier has no profile")
+    parser.add_argument("--length-as-unfinished", action="store_true", help="score finish_reason length as unfinished; off by default")
     return parser.parse_args(argv)
 
 
@@ -684,6 +688,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
             read_timeout_mode="default",
             retries=DEFAULT_RETRIES,
             missing_tier_fallback=None,
+            length_as_unfinished=False,
         )
     if args.max_completion_tokens is not None and args.max_completion_tokens < 1:
         raise ValueError("max_completion_tokens must be >= 1")
@@ -716,6 +721,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         and read_mode == "default"
         and retries == DEFAULT_RETRIES
         and fallback is None
+        and not bool(args.length_as_unfinished)
     )
     return RunPlan(
         variant_id=None,
@@ -739,6 +745,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         read_timeout_mode=read_mode,
         retries=retries,
         missing_tier_fallback=fallback,
+        length_as_unfinished=bool(args.length_as_unfinished),
     )
 
 
@@ -816,7 +823,14 @@ def dry_run_summary(plan: RunPlan, tasks: list[dict[str, Any]], tasks_sha256: st
         summary["retries"] = plan.retries
     if plan.missing_tier_fallback:
         summary["missing_tier_fallback"] = plan.missing_tier_fallback
+    if plan.length_as_unfinished:
+        summary["length_as_unfinished"] = True
     return summary
+
+
+def failed_attempt_retries_total(attempts: list[dict[str, Any]]) -> int:
+    """Retries inside fully failed calls. The first attempt of each call is not a retry."""
+    return sum(1 for entry in attempts if int(entry.get("attempt") or 1) > 1)
 
 
 def seal_record_text(record: dict[str, Any], secrets: list[str]) -> str:
