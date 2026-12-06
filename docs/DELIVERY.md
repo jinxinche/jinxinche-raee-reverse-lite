@@ -190,3 +190,11 @@ On this slice, `python3 -m pytest -q --tb=line` : 184 passed in 9.93s. `python3 
 **Not changed.** A `finish_reason` of `length` is still scored by the oracle the same way as `stop` when the response has choices. The call log already stores `finish_reason`. Policy rows do not gain that field on successful calls. `retries_total` still sums retries on calls that returned choices. Fully failed calls are the separate `failed_attempts` list.
 
 On this slice, `python3 -m pytest -q --tb=line` : 188 passed in 9.96s. `python3 tools/check_collection_floor.py` printed `collection floor matches 188 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.
+
+## Update 2026-12-06: additive routing fields, not executed
+
+**Implemented.** New live records use `record_schema` `2026-12-06-additive`. Each policy-row call carries `finish_reason`. Each policy summary carries `length_truncated_calls`, `known_cost_lower_bound`, and `unknown_cost_calls`. `total_cost` stays unknown when any call lacks usage. The lower bound sums only calls with recorded usage and is not used as a cost ratio. `savings_percent` stays null. `retries_total` is unchanged. `failed_attempt_retries_total` counts retries inside fully failed calls, and `retries_including_failed` adds that count to `retries_total`. `--length-as-unfinished` scores a final `finish_reason` of `length` as unfinished. It is off by default. `--variant` refuses it. The three frozen dry-run plans stay the same.
+
+**Not executed.** No model request was sent. The 2026-11-28 files, `docs/a18/live/run_2026-12-04/`, `docs/a18/live/ROUTING_LIVE_VARIANTS_2026-12-04.md`, and the frozen variant catalog and spec were not edited. Using these options on a live re-run needs a new frozen goal and paid-run authorization. This change does not freeze one.
+
+On this slice, `python3 -m pytest -q --tb=line` : 192 passed in 10.06s. `python3 tools/check_collection_floor.py` printed `collection floor matches 192 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.

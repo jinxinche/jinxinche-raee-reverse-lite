@@ -27,6 +27,7 @@ from raee_reverse.live_routing import (  # noqa: E402
     ChatTransport,
     SpendGuard,
     dry_run_summary,
+    failed_attempt_retries_total,
     file_sha256,
     load_live_profiles,
     load_tasks,
@@ -36,7 +37,7 @@ from raee_reverse.live_routing import (  # noqa: E402
     seal_record_text,
     select_tasks,
 )
-from raee_reverse.routing_compare import POLICIES, measured_cost_ratio, run_policy  # noqa: E402
+from raee_reverse.routing_compare import POLICIES, known_cost_lower_bound, measured_cost_ratio, run_policy  # noqa: E402
 
 PROFILES = REPO / "config" / "live" / "minimax_cn_profiles.json"
 PRICES = REPO / "config" / "live" / "minimax_cn_prices.json"
@@ -182,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
                     profiles,
                     transport,
                     missing_tier_fallback=plan.missing_tier_fallback,
+                    length_as_unfinished=plan.length_as_unfinished,
                 )
                 if plan.repeats > 1:
                     for row in report["rows"]:
@@ -233,6 +235,16 @@ def main(argv: list[str] | None = None) -> int:
                     one[policy] = measured_cost_ratio(runs[index], base)
             ratio_by_repeat.append(one)
     spent = guard.spent
+    retries_total = sum(e["retries"] for e in transport.log)
+    failed_retries = failed_attempt_retries_total(transport.failed_attempts)
+    row_calls = [
+        call
+        for runs in reports.values()
+        for run in runs
+        for row in run.get("rows") or []
+        for call in row.get("calls") or []
+    ]
+    lower = known_cost_lower_bound(row_calls)
     record = {
         "executed": True,
         "completed": not guard.tripped and not errors,
@@ -272,13 +284,20 @@ def main(argv: list[str] | None = None) -> int:
             "read_timeout": transport.timeout[1],
             "retries": transport.retries,
             "backoff_seconds": transport.backoff,
+            "length_as_unfinished": bool(plan.length_as_unfinished),
         },
         "total_list_price_cost_cny_all_policies": format(spent, "f"),
         "spend_cap_cny": plan.spend_cap_cny,
         "cost_note": "List-price equivalent in CNY from response token counts. The key may be a plan key billed in quota.",
         "measured_cost_ratio_vs_fixed_high_tier": ratios,
-        "ratio_note": "Ratio of two measured totals on this run. It is not a savings claim and savings_percent stays null.",
-        "retries_total": sum(e["retries"] for e in transport.log),
+        "ratio_note": "Ratio of two measured totals on this run. It is not a savings claim and savings_percent stays null. known_cost_lower_bound_cny is not used for that ratio.",
+        "retries_total": retries_total,
+        "failed_attempt_retries_total": failed_retries,
+        "retries_including_failed": retries_total + failed_retries,
+        "known_cost_lower_bound_cny": lower["amount"],
+        "unknown_cost_calls": lower["unknown_cost_calls"],
+        "known_cost_lower_bound_note": lower["note"],
+        "record_schema": "2026-12-06-additive",
         "call_log": transport.log,
         "environment": {"python": platform.python_version(), "platform": platform.platform(), "requests": requests.__version__},
         "policies": policies_out,

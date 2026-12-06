@@ -178,6 +178,7 @@ def _invoke(task: dict[str, Any], profile: dict[str, Any], transport: Any, promp
         "oracle_pass": passed,
         "evidence_refs": len(refs),
         "answer": answer,
+        "finish_reason": result.get("finish_reason"),
     }
     if result.get("failed_attempts"):
         call["failed_attempts"] = result["failed_attempts"]
@@ -193,6 +194,7 @@ def run_policy(
     transport: Any,
     *,
     missing_tier_fallback: str | None = None,
+    length_as_unfinished: bool = False,
 ) -> dict[str, Any]:
     """Run one policy. ``missing_tier_fallback`` is off unless the caller opts in.
 
@@ -288,13 +290,15 @@ def run_policy(
         hard = bool(task.get("clearly_hard")) or (task.get("error_cost") or {}).get("level") == "high"
         t3_available = _select(profiles, "T3") is not None
         answered = not bool(final.get("error")) and not bool(final.get("cancelled"))
-        wrong = bool(hard and t3_available and answered and calls[-1].get("tier") != "T3")
+        length_cut = bool(length_as_unfinished) and final.get("finish_reason") == "length"
+        scored = False if length_cut else answered
+        wrong = bool(hard and t3_available and scored and calls[-1].get("tier") != "T3")
         row = {
                 "task_id": task.get("task_id"),
                 "policy": policy,
-                "finished": answered,
-                "correct": bool(final["oracle_pass"]) and answered,
-                "conclusion": answered,
+                "finished": scored,
+                "correct": bool(final["oracle_pass"]) and scored,
+                "conclusion": scored,
                 "evidence_refs": int(final.get("evidence_refs") or 0),
                 "calls": calls,
                 "routing_overhead_seconds": overhead,
@@ -302,8 +306,10 @@ def run_policy(
                 "unnecessary_upgrade": unnecessary,
                 "upgraded": upgraded,
                 "upgrade_succeeded": upgrade_succeeded,
-                "reason": "",
+                "reason": "finish_reason length" if length_cut else "",
         }
+        if length_cut:
+            row["length_scored_unfinished"] = True
         if used_fallback:
             row["tier_fallback"] = {"requested_tier": requested_tier, "used_tier": profile.get("tier")}
         rows.append(row)
@@ -318,6 +324,26 @@ def _sum_tokens(calls: list[dict[str, Any]], key: str) -> int | None:
             return None
         total += int(value)
     return total
+
+
+def known_cost_lower_bound(calls: list[dict[str, Any]]) -> dict[str, Any]:
+    """Sum only calls with recorded usage. Missing calls are counted, not estimated."""
+    amount = Decimal(0)
+    unknown = 0
+    for call in calls:
+        if call.get("cost_status") == "known" and call.get("cost") is not None:
+            amount += Decimal(str(call["cost"]))
+        else:
+            unknown += 1
+    return {
+        "status": "known_lower_bound",
+        "amount": format(amount, "f"),
+        "unknown_cost_calls": unknown,
+        "note": (
+            "Sum of calls with recorded usage only. Calls without usage are not estimated. "
+            "This is not a savings figure and is not used as a cost ratio."
+        ),
+    }
 
 
 def _sum_cost(calls: list[dict[str, Any]]) -> dict[str, Any]:
@@ -350,7 +376,8 @@ def summarize(policy: str, rows: list[dict[str, Any]], *, live: bool) -> dict[st
     elif cost["status"] != "known":
         per_success = None
     overhead = sum(float(row["routing_overhead_seconds"]) for row in rows)
-    return {
+    lower = known_cost_lower_bound(calls)
+    summary = {
         "policy": policy,
         "executed_harness": True,
         "counts_as_project_comparison": bool(live),
@@ -375,7 +402,15 @@ def summarize(policy: str, rows: list[dict[str, Any]], *, live: bool) -> dict[st
         "unnecessary_upgrade_rate": _rate(sum(1 for row in rows if row["unnecessary_upgrade"]), len(rows)),
         "cancelled_calls": sum(1 for call in calls if call.get("cancelled")),
         "rows": rows,
+        "length_truncated_calls": sum(1 for call in calls if call.get("finish_reason") == "length"),
+        "known_cost_lower_bound": {
+            "status": lower["status"],
+            "amount": lower["amount"],
+            "note": lower["note"],
+        },
+        "unknown_cost_calls": lower["unknown_cost_calls"],
     }
+    return summary
 
 
 def local_port_open(port: int, host: str = "127.0.0.1") -> bool:
