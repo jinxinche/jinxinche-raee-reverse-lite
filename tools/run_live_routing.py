@@ -27,6 +27,9 @@ from raee_reverse.live_routing import (  # noqa: E402
     ChatTransport,
     SpendGuard,
     dry_run_summary,
+    clock_diagnostics,
+    clock_snapshot,
+    copy_abort_reasons,
     failed_attempt_retries_total,
     file_sha256,
     load_live_profiles,
@@ -146,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     tasks = {t["task_id"]: t for t in task_list}
 
     started = time.time()
+    clocks_started = clock_snapshot() if plan.record_run_diagnostics else None
     guard = SpendGuard(Decimal(plan.spend_cap_cny), started + plan.deadline_minutes * 60)
     session = requests.Session()
     transport = ChatTransport(
@@ -196,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     with ThreadPoolExecutor(max_workers=len(POLICIES)) as pool:
         list(pool.map(work, POLICIES))
     finished = time.time()
+    clocks_finished = clock_snapshot() if plan.record_run_diagnostics else None
 
     policies_out = {}
     for policy in POLICIES:
@@ -311,6 +316,10 @@ def main(argv: list[str] | None = None) -> int:
         )
     if plan.missing_tier_fallback:
         record["missing_tier_fallback"] = plan.missing_tier_fallback
+    if clocks_started is not None and clocks_finished is not None:
+        record["record_run_diagnostics"] = True
+        record["clock_diagnostics"] = clock_diagnostics(clocks_started, clocks_finished)
+        record["abort_reason_rows_copied"] = copy_abort_reasons(policies_out)
     if not plan.closed_default:
         record["variant_id"] = plan.variant_id
         record["labeled_variant"] = plan.variant_id is not None

@@ -437,6 +437,7 @@ MEASUREMENT_FLAGS = (
     "--retries",
     "--missing-tier-fallback",
     "--length-as-unfinished",
+    "--record-run-diagnostics",
 )
 FROZEN_VARIANT_LOCK = ("connect_timeout", "read_timeout", "retries", "missing_tier_fallback", "length_as_unfinished")
 
@@ -469,6 +470,7 @@ class RunPlan:
         retries: int = DEFAULT_RETRIES,
         missing_tier_fallback: str | None = None,
         length_as_unfinished: bool = False,
+        record_run_diagnostics: bool = False,
     ) -> None:
         self.variant_id = variant_id
         self.tasks_file = tasks_file
@@ -492,6 +494,7 @@ class RunPlan:
         self.retries = retries
         self.missing_tier_fallback = missing_tier_fallback
         self.length_as_unfinished = length_as_unfinished
+        self.record_run_diagnostics = record_run_diagnostics
 
 
 def file_sha256(path: str | Path) -> str:
@@ -516,6 +519,11 @@ def parse_live_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--retries", default=None, type=int, help="default 3 retries after the first attempt")
     parser.add_argument("--missing-tier-fallback", default=None, help="opt-in tier used when the chosen tier has no profile")
     parser.add_argument("--length-as-unfinished", action="store_true", help="score finish_reason length as unfinished; off by default")
+    parser.add_argument(
+        "--record-run-diagnostics",
+        action="store_true",
+        help="record monotonic and boottime elapsed beside wall_seconds and copy guard-abort reasons onto rows; off by default",
+    )
     return parser.parse_args(argv)
 
 
@@ -689,6 +697,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
             retries=DEFAULT_RETRIES,
             missing_tier_fallback=None,
             length_as_unfinished=False,
+            record_run_diagnostics=False,
         )
     if args.max_completion_tokens is not None and args.max_completion_tokens < 1:
         raise ValueError("max_completion_tokens must be >= 1")
@@ -722,6 +731,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         and retries == DEFAULT_RETRIES
         and fallback is None
         and not bool(args.length_as_unfinished)
+        and not bool(args.record_run_diagnostics)
     )
     return RunPlan(
         variant_id=None,
@@ -746,6 +756,7 @@ def plan_from_args(args: argparse.Namespace, argv: list[str], repo: Path) -> Run
         retries=retries,
         missing_tier_fallback=fallback,
         length_as_unfinished=bool(args.length_as_unfinished),
+        record_run_diagnostics=bool(args.record_run_diagnostics),
     )
 
 
@@ -825,7 +836,84 @@ def dry_run_summary(plan: RunPlan, tasks: list[dict[str, Any]], tasks_sha256: st
         summary["missing_tier_fallback"] = plan.missing_tier_fallback
     if plan.length_as_unfinished:
         summary["length_as_unfinished"] = True
+    if plan.record_run_diagnostics:
+        summary["record_run_diagnostics"] = True
     return summary
+
+
+ABORT_MARKER = "aborted before request: "
+
+
+def clock_snapshot() -> dict[str, float | None]:
+    """Read the three clocks used to tell suspend or a clock step from running time.
+
+    ``wall`` is CLOCK_REALTIME: it advances during suspend and moves if the clock is set.
+    ``monotonic`` is CLOCK_MONOTONIC: it stops during suspend and ignores clock sets.
+    ``boottime`` is CLOCK_BOOTTIME: it advances during suspend and ignores clock sets.
+    So wall ahead of boottime points to a clock step, and boottime ahead of
+    monotonic points to suspend. boottime is None where the platform lacks it.
+    """
+    boottime = None
+    clock_id = getattr(time, "CLOCK_BOOTTIME", None)
+    if clock_id is not None:
+        try:
+            boottime = time.clock_gettime(clock_id)
+        except OSError:
+            boottime = None
+    return {"wall": time.time(), "monotonic": time.monotonic(), "boottime": boottime}
+
+
+def clock_diagnostics(start: dict[str, float | None], end: dict[str, float | None]) -> dict[str, Any]:
+    """Elapsed time on each clock between two snapshots. Diagnostic only; no verdict."""
+    wall = float(end["wall"]) - float(start["wall"])
+    mono = float(end["monotonic"]) - float(start["monotonic"])
+    boot = None
+    if start.get("boottime") is not None and end.get("boottime") is not None:
+        boot = float(end["boottime"]) - float(start["boottime"])
+    return {
+        "wall_elapsed_seconds": wall,
+        "monotonic_elapsed_seconds": mono,
+        "boottime_elapsed_seconds": boot,
+        "wall_minus_monotonic_seconds": wall - mono,
+        "boottime_minus_monotonic_seconds": None if boot is None else boot - mono,
+        "wall_minus_boottime_seconds": None if boot is None else wall - boot,
+        "note": (
+            "wall is CLOCK_REALTIME, monotonic is CLOCK_MONOTONIC, boottime is CLOCK_BOOTTIME. "
+            "monotonic excludes suspend; boottime and wall include it; only wall moves when the clock is set. "
+            "These are diagnostics, not a savings figure."
+        ),
+    }
+
+
+def _rows_of(policy_record: dict[str, Any]) -> list[dict[str, Any]]:
+    if isinstance(policy_record.get("repeats"), list):
+        return [row for run in policy_record["repeats"] for row in run.get("rows") or []]
+    return list(policy_record.get("rows") or [])
+
+
+def copy_abort_reasons(policies_out: dict[str, Any]) -> int:
+    """Copy a guard-abort reason onto rows whose final call was aborted and whose reason is empty.
+
+    Scoring is not changed: finished, correct, and length_scored_unfinished stay as scored.
+    Rows that already carry a reason are left alone. Returns the number of rows changed.
+    """
+    changed = 0
+    for policy_record in policies_out.values():
+        if not isinstance(policy_record, dict):
+            continue
+        for row in _rows_of(policy_record):
+            calls = row.get("calls") or []
+            if not calls or row.get("reason"):
+                continue
+            error = str(calls[-1].get("error") or "")
+            at = error.find(ABORT_MARKER)
+            if at == -1:
+                continue
+            reason = error[at:].strip()
+            row["reason"] = reason
+            row["abort_reason"] = reason
+            changed += 1
+    return changed
 
 
 def failed_attempt_retries_total(attempts: list[dict[str, Any]]) -> int:
