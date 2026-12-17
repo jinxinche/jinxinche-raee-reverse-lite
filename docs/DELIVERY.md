@@ -198,3 +198,15 @@ On this slice, `python3 -m pytest -q --tb=line` : 188 passed in 9.96s. `python3 
 **Not executed.** No model request was sent. The 2026-11-28 files, `docs/a18/live/run_2026-12-04/`, `docs/a18/live/ROUTING_LIVE_VARIANTS_2026-12-04.md`, and the frozen variant catalog and spec were not edited. Using these options on a live re-run needs a new frozen goal and paid-run authorization. This change does not freeze one.
 
 On this slice, `python3 -m pytest -q --tb=line` : 192 passed in 10.06s. `python3 tools/check_collection_floor.py` printed `collection floor matches 192 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.
+
+## Update 2026-12-18: introductions, diagnostics, partial paid run
+
+**Implemented.** Eight introductions of this project, translated from the English `README.md`, are `README.zh-CN.md`, `README.zh-TW.md`, `README.ja.md`, `README.ko.md`, `README.es.md`, `README.fr.md`, `README.de.md`, and `README.pt.md`. The English page stays the source and still has the short section titled 简述. The introductions do not add measurements. `--record-run-diagnostics` is opt-in and off by default. When set, a live record gains wall, monotonic, and boottime elapsed times, and a guard-abort reason is copied onto a row whose final call error contains `aborted before request: ` and whose reason is empty. Finished, correct, and length scoring are not changed. `--variant` refuses the flag. `savings_percent` stays null. `stable_improvement` stays false.
+
+**Executed, partial, not re-run.** A local paid MiniMax run from 2026-12-11 is preserved byte for byte at `docs/a18/live/run_2026-12-11/harness_rerun.json`. SHA-256 `3023374827d2c3fff64bb9dd64bf68e0e9eec874f7e7b29b3cb2adfd41a1576c`. `executed` true. `completed` false. `guard_tripped` `wall-clock deadline reached`. `wall_seconds` 27473.58597946167. Deadline 90 minutes. List-price field 2.20747270 CNY. `unknown_cost_calls` 3. `savings_percent` null. `stable_improvement` false. The label is `docs/a18/live/run_2026-12-11/PARTIAL.md`. This repository did not send that request again and did not rewrite the JSON. The preserved record has no clock diagnostics. The cause of the wall-clock overrun is not proven. A request-id timestamp decode is an inference only.
+
+**Unverified.** Whether that list-price field equals an invoice, and whether the aborted calls were billed. The overrun cause stays unverified.
+
+**Not done.** No savings percentage. Missed goals stay missed. No new paid request was sent. A completed rerun that uses `--record-run-diagnostics` was not run. No programming-language target samples were added.
+
+On this slice, with `PYTHONPATH` set to this checkout's `src`, `python3 -m pytest -q --tb=line` : 200 passed in 10.52s. `python3 tools/check_collection_floor.py` printed `collection floor matches 200 tests`. `src/raee_reverse/path_guard.py` SHA-256 stayed `ae51de0c68fd766ae739faf992e456f02d59855a61193862e49ff2e38e4a4c64`.
